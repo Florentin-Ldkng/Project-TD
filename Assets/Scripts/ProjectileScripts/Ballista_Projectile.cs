@@ -24,16 +24,21 @@ public class Ballista_Projectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(!alreadyTriggered)
+        if (!alreadyTriggered)
+        {
             if (other.gameObject == projectile.target || projectile.target == null)
-                other.gameObject.SendMessage("RegisterProjectile",projectile);
+            {
+                other.gameObject.SendMessage("RegisterProjectile", projectile);
                 ProjectilePool.ReturnObjToPool(this.gameObject);
                 alreadyTriggered = true;
+            }             
+            
 
-        if (other.CompareTag("Placeable") || other.CompareTag("Path"))
-        {
-            ProjectilePool.ReturnObjToPool(this.gameObject);
-            alreadyTriggered = true;
+            if (other.CompareTag("Placeable") || other.CompareTag("Path"))
+            {
+                ProjectilePool.ReturnObjToPool(this.gameObject);
+                alreadyTriggered = true;
+            }
         }
     }
 }

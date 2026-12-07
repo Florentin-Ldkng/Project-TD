@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SimpleMap : MonoBehaviour
 {
-    public List<GameObject> path = new List<GameObject>();
+    public List<Path> paths = new List<Path>();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -6,13 +6,11 @@ using UnityEngine;
 public class EnemyController : MonoBehaviour
 {
     public SimpleMap mapController;
-    public List<GameObject> enemyList;
+    public List<EnemyOrder> enemyList;
 
     public GameObject TowerEmpty;
     public List<GameObject> activeEnemies;
-
     public List<Wave> Waves;
-
     
     public event System.Action OnEmptyList;
 
@@ -29,20 +27,22 @@ public class EnemyController : MonoBehaviour
         spawningDone = false;
         
         activeWave = Waves[Wave];
-        enemyList = activeWave.EnemyOrder;
+        enemyList = activeWave.EnemyOrders;
 
-        StartCoroutine(SpawnEnemies());
+        for (int i = 0; i < enemyList.Count; i++)
+        {
+            StartCoroutine(SpawnEnemies(i));
+        }
     }
-    public IEnumerator SpawnEnemies()
+    public IEnumerator SpawnEnemies(int index)
     {
-        foreach (var item in enemyList)
+        foreach (var item in enemyList[index].Enemies)
         {
             yield return new WaitForSeconds(Random.Range(activeWave.waitTimeBasic - activeWave.waitTimeRandomBound, activeWave.waitTimeBasic + activeWave.waitTimeRandomBound));
 
-            var spawn = Instantiate(item, mapController.path.First().transform.position + (Vector3.up * 0.5f), Quaternion.identity, this.transform);
-            
-            //Needs Rework i dont know the enemy
-            spawn.GetComponent<GenericEnemy>().Path = mapController.path;
+            var spawn = Instantiate(item, mapController.paths[index].Nodes[0].transform.position + (Vector3.up * 0.5f), Quaternion.identity, this.transform);
+
+            spawn.GetComponent<GenericEnemy>().Path = mapController.paths[index].Nodes;
 
             activeEnemies.Add(spawn);
             

@@ -31,6 +31,7 @@ public class GenericEnemy : MonoBehaviour
         XPGiven = EnemyStats.XPGiven;
         stealth = EnemyStats.stealth;
 
+
         ChangeSpeed();
     }
 
@@ -74,7 +75,6 @@ public class GenericEnemy : MonoBehaviour
         
             
     }
-
 
     private void Death()
     {

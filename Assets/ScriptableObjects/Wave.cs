@@ -7,5 +7,5 @@ public class Wave : ScriptableObject
     public float waitTimeBasic;
     public float waitTimeRandomBound;
 
-    public List<GameObject> EnemyOrder;
+    public List<EnemyOrder> EnemyOrders;
 }
