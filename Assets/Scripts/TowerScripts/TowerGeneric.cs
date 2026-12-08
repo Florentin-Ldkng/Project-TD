@@ -10,6 +10,8 @@ public class TowerGeneric : MonoBehaviour
     public int XP = 0;
     public int XPThreshhold;    
     public ParticleSystem Levelup;
+    public ParticleSystem XpGain;
+    public ParticleSystem LevelupReady;
     public int Range;
     public int Damage;
     public float ShootingDelay;
@@ -19,23 +21,34 @@ public class TowerGeneric : MonoBehaviour
     public int DamageAllocation;
     public GameObject DetectionRange;
     public TowerDetection towerDetection;
+    public bool readyToLevelUp;
+    
     public void EarnXP(int earnedXP)
     {
+        XpGain.Play();
         XP += earnedXP;
         if (XP >= XPThreshhold && CurrentLevel < 4)
         {
-            XP = XP - XPThreshhold;
-            CurrentLevel++;
-            LevelUp();
+            if (!readyToLevelUp)
+            {
+                LevelupReady.Play();
+            }
+            readyToLevelUp = true;
+            
         }
     }
 
-    private void LevelUp()
+    public void LevelUp()
     {
+        CurrentLevel++;
+        XP = XP - XPThreshhold;
+
         Levelup.Play();
         OnLevelUp.Invoke();
         EnableTower();
         UpdateRange();
+
+        readyToLevelUp = false;
     }
     public void UpdateRange()
     {
