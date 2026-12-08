@@ -1194,7 +1194,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimpleMap
   paths:
   - {fileID: 1112209102}
-  - {fileID: 1112209101}
 --- !u!114 &1112209101
 MonoBehaviour:
   m_ObjectHideFlags: 0
