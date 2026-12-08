@@ -17,3 +17,4 @@ MonoBehaviour:
   Speed: 0.6
   XPGiven: 5
   stealth: 0
+  playerDamage: 1

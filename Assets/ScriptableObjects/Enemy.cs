@@ -9,4 +9,5 @@ public class Enemy : ScriptableObject
     public float Speed;
     public int XPGiven;
     public bool stealth;
+    public int playerDamage;
 }

@@ -6,6 +6,7 @@ public class TowerDetection : MonoBehaviour
     public List<EnemyClass> enemyList;
 
     public event System.Action OnDetection;
+    private EnemyController enemyController;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -13,6 +14,16 @@ public class TowerDetection : MonoBehaviour
         enemyList = new List<EnemyClass>();        
     }
 
+    public void Init(EnemyController controller)
+    {
+        enemyController = controller;
+        enemyController.OnEnemyRemoved += RemoveEnemy;
+    }
+
+    private void OnDestroy()
+    {
+        enemyController.OnEnemyRemoved -= RemoveEnemy;
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Enemy"))

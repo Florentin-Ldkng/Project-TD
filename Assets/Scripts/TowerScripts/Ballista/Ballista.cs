@@ -10,7 +10,7 @@ public class Ballista : MonoBehaviour
     public BallistaAttackPoints[] ballistaAttackPoints = new BallistaAttackPoints[5];
     public TowerGeneric tG;
     public List<GameObject> Targets = new List<GameObject>();
-    public List<GameObject> AttackPoints = new List<GameObject>();    
+    public List<GameObject> AttackPoints = new List<GameObject>();
     public GameObject ProjectileBig;
     public GameObject ProjectileSmall;
     bool isShooting = false;
@@ -54,7 +54,7 @@ public class Ballista : MonoBehaviour
 
                 targetOld = targetNew;
 
-            }                  
+            }
         }
     }
 
@@ -101,7 +101,7 @@ public class Ballista : MonoBehaviour
             selectorIsRunning = true;
             StartCoroutine(TargetSelector());
         }
-    }      
+    }
 
     private void TowerReset()
     {
@@ -129,9 +129,10 @@ public class Ballista : MonoBehaviour
     {
         isShooting = true;
         yield return new WaitForSeconds(tG.ShootingDelay);
-        do
-        {    
-            foreach ( var item in ballistaAttackPoints[tG.CurrentLevel].Shootpoints)
+
+        while (tG.towerDetection.enemyList.Count > 0)
+        {
+            foreach (var item in ballistaAttackPoints[tG.CurrentLevel].Shootpoints)
             {
                 GameObject Prefab = ProjectileBig;
 
@@ -146,7 +147,8 @@ public class Ballista : MonoBehaviour
 
             yield return new WaitForSeconds(tG.ShootingDelay);
 
-        } while (tG.towerDetection.enemyList.Count > 0);
+        }
+
 
         isShooting = false;
         yield return null;

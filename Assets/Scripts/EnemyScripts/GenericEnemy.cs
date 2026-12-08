@@ -10,8 +10,8 @@ public class GenericEnemy : MonoBehaviour
     public int index = 0;
     private Projectile lastHit;
     public AnimationClip walkClip;
-
-    public CapsuleCollider collider;
+    public CapsuleCollider cCollider;
+    public EnemyController eController;
 
     private int Hp;
     private int Armor;
@@ -22,6 +22,11 @@ public class GenericEnemy : MonoBehaviour
     private bool dead = false;
 
 
+    public void Init(List<GameObject> Path, EnemyController eController)
+    {
+        this.Path = Path;
+        this.eController = eController;
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -57,6 +62,9 @@ public class GenericEnemy : MonoBehaviour
             }
             else
             {
+                dead = true;
+                cCollider.enabled = false;
+                eController.RemoveEnemy(this.gameObject,DeathType.EndOfMap, EnemyStats);
                 Destroy(this.gameObject);
             }
         }
@@ -80,13 +88,14 @@ public class GenericEnemy : MonoBehaviour
     {
         dead = true;
 
-        collider.enabled = false;
+        cCollider.enabled = false;
         animator.SetBool("Dead", true);
 
-        GameObject.Find("Enemies").BroadcastMessage("RemoveEnemy", this.gameObject);
+        eController.RemoveEnemy(this.gameObject,DeathType.Tower,EnemyStats);
 
         if (lastHit != null)
             lastHit.originTower.SendMessage("EarnXP", XPGiven);
+
 
         Destroy(this.gameObject, 1);
     }

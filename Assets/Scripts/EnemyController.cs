@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,17 +7,17 @@ using UnityEngine;
 public class EnemyController : MonoBehaviour
 {
     public SimpleMap mapController;
+    public GameManager gameManager;
     public List<EnemyOrder> enemyList;
-
     public GameObject TowerEmpty;
     public List<GameObject> activeEnemies;
     public List<Wave> Waves;
-    
     public event System.Action OnEmptyList;
-
     private Wave activeWave;
-    private bool spawningDone = false;
-    
+    private int spawningDone = 0;
+
+    public event System.Action<GameObject> OnEnemyRemoved;
+
     public void Start()
     {
         
@@ -24,7 +25,7 @@ public class EnemyController : MonoBehaviour
 
     public void StartSpawning(int Wave)
     {
-        spawningDone = false;
+        spawningDone = 0;
         
         activeWave = Waves[Wave];
         enemyList = activeWave.EnemyOrders;
@@ -38,32 +39,44 @@ public class EnemyController : MonoBehaviour
     {
         foreach (var item in enemyList[index].Enemies)
         {
-            yield return new WaitForSeconds(Random.Range(activeWave.waitTimeBasic - activeWave.waitTimeRandomBound, activeWave.waitTimeBasic + activeWave.waitTimeRandomBound));
+            yield return new WaitForSeconds(UnityEngine.Random.Range(activeWave.waitTimeBasic - activeWave.waitTimeRandomBound, activeWave.waitTimeBasic + activeWave.waitTimeRandomBound));
 
-            var spawn = Instantiate(item, mapController.paths[index].Nodes[0].transform.position + (Vector3.up * 0.5f), Quaternion.identity, this.transform);
+            var spawn = Instantiate(item, mapController.paths[index].Nodes[0].transform.position + (Vector3.up * 0.5f), Quaternion.identity, this.transform);   
 
-            spawn.GetComponent<GenericEnemy>().Path = mapController.paths[index].Nodes;
+            spawn.GetComponent<GenericEnemy>().Init(mapController.paths[index].Nodes, this);
 
             activeEnemies.Add(spawn);
             
         }
 
-        spawningDone = true;
+        spawningDone++;
 
         yield return null;
     }
 
-    public void RemoveEnemy(GameObject enemy)
+    public void RemoveEnemy(GameObject enemy,DeathType dType, Enemy enemyStats)  //Yes i left the name because its funny ;)
     {
-        TowerEmpty.BroadcastMessage("RemoveEnemy", enemy);
+
+        OnEnemyRemoved?.Invoke(enemy);
 
         activeEnemies.Remove(enemy);
 
-        if (activeEnemies.Count == 0 && spawningDone)
+        if (activeEnemies.Count == 0 && spawningDone == enemyList.Count)
         {
             OnEmptyList?.Invoke();
             activeEnemies.Clear();
         }
+
+        if (dType == DeathType.EndOfMap)
+        {
+            gameManager.DamagePlayer(enemyStats);
+        }
     }
 
+}
+
+public enum DeathType
+{
+    Tower,
+    EndOfMap
 }

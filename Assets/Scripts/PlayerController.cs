@@ -8,16 +8,15 @@ public class PlayerController : MonoBehaviour
     public Camera _camera;
     public GameManager _gameManager;
     public MapController _mapController;
-
+    public EnemyController _enemyController;
     public Material material;
     private Ray ray;
     public GameObject currGameobject;
     public GameObject prevGameobject;
 
-    public GameObject towerEmpty;
-
     public List<GameObject> TowerPrefabs;
 
+    public GameObject towerEmpty;
     private Vector2 lastPosition;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -107,6 +106,8 @@ public class PlayerController : MonoBehaviour
 
                 tempBuffer.transform.SetParent(towerEmpty.transform, true);
 
+                tempBuffer.GetComponentInChildren<TowerDetection>().Init(_enemyController);
+
                 currGameobject.transform.SetParent(tempBuffer.transform, true);
 
                 OutlineHelper.SetIndex(currGameobject, false);
@@ -119,7 +120,6 @@ public class PlayerController : MonoBehaviour
 
                 _gameManager.Gold -= 10;
 
-                //_mapController.towers.Add(tempBuffer);
             }
         }
     }

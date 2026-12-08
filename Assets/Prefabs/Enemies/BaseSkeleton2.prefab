@@ -66,7 +66,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 13db81c7728052344a74d6a724173fc5, type: 3}
       propertyPath: m_Name
-      value: SK_BasicSkeleton_lv2
+      value: BaseSkeleton2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 13db81c7728052344a74d6a724173fc5, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -145,7 +149,8 @@ MonoBehaviour:
   animator: {fileID: 3418012330415039130}
   index: 0
   walkClip: {fileID: -6085200593251931388, guid: 13db81c7728052344a74d6a724173fc5, type: 3}
-  collider: {fileID: 1940602974072537183}
+  cCollider: {fileID: 1940602974072537183}
+  eController: {fileID: 0}
 --- !u!54 &500037939321527061
 Rigidbody:
   m_ObjectHideFlags: 0

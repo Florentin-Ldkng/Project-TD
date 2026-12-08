@@ -51,5 +51,17 @@ public class GameManager : MonoBehaviour
         Debug.Log("MapComplete");
     }
 
+    public void DamagePlayer(Enemy enemyStats)
+    {
+        PlayerHP -= enemyStats.playerDamage;
+
+        Debug.Log($"PlayerHP: {PlayerHP}");
+
+        if (PlayerHP <= 0)
+        {
+            Time.timeScale = 0;
+            Debug.Log("Game Lost");
+        }
+    }
 }
 
