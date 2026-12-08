@@ -15,4 +15,4 @@ MonoBehaviour:
   waitTimeBasic: 2
   waitTimeRandomBound: 0.25
   EnemyOrders:
-  - {fileID: 11400000, guid: 936a5713920742242b8cd7c429c9a86a, type: 2}
+  - {fileID: 11400000, guid: dca5942bdaae2d34494ce52b31fa4b79, type: 2}

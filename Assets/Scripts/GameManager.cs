@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    private int Wave = 0;
+    public int Wave = 0;
     public int MaxWave;
     public int PlayerHP;
     public int Gold;
@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
 
     public int MapSize = 5;
     public Level CurrentLevel;
+    public UIController Controller;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,13 +27,6 @@ public class GameManager : MonoBehaviour
 
         _enemyController.StartSpawning(Wave);
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     private void WaveCompleted()
     {
         if (Wave < MaxWave)
@@ -60,7 +54,7 @@ public class GameManager : MonoBehaviour
         if (PlayerHP <= 0)
         {
             Time.timeScale = 0;
-            Debug.Log("Game Lost");
+            Controller.GameOver();
         }
     }
 }

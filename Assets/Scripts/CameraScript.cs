@@ -20,7 +20,7 @@ public class CameraScript : MonoBehaviour
         // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        transform.position = new Vector3((GameManager.MapSize * -4) / 2, GameManager.MapSize * 5, GameManager.MapSize * 0.5f);
+        
         scrollActual = Vector3.down * GameManager.MapSize;
     }
 
