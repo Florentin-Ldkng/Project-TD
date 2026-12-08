@@ -26,19 +26,19 @@ public class Ballista_Projectile : MonoBehaviour
     {
         if (!alreadyTriggered)
         {
-            if (other.gameObject == projectile.target || projectile.target == null)
-            {
-                other.gameObject.SendMessage("RegisterProjectile", projectile);
-                ProjectilePool.ReturnObjToPool(this.gameObject);
-                alreadyTriggered = true;
-            }             
-            
-
             if (other.CompareTag("Placeable") || other.CompareTag("Path"))
             {
                 ProjectilePool.ReturnObjToPool(this.gameObject);
                 alreadyTriggered = true;
             }
+
+            if (other.gameObject == projectile.target || projectile.target == null)
+            {
+                other.gameObject.GetComponent<GenericEnemy>().RegisterProjectile(projectile);
+                ProjectilePool.ReturnObjToPool(this.gameObject);
+                alreadyTriggered = true;
+            }     
+            
         }
     }
 }

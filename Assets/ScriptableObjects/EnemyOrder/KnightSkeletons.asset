@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b369fe11a54405e4b84e0fe8ebf755eb, type: 3}
+  m_Name: KnightSkeletons
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyOrder
+  Enemies:
+  - {fileID: 4521471093509064201, guid: 49073d314c981f24cbbb1303727a2a36, type: 3}
+  - {fileID: 2878611048630689348, guid: ecbb8551adedb304b93214312793909e, type: 3}
+  - {fileID: 4840004146114798608, guid: 3d8b7325742c786478b9d784b3df909a, type: 3}

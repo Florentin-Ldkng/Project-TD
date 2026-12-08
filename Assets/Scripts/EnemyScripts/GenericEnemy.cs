@@ -13,15 +13,16 @@ public class GenericEnemy : MonoBehaviour
     public CapsuleCollider cCollider;
     public EnemyController eController;
 
-    private int Hp;
-    private int Armor;
-    private float Speed;
-    private int XPGiven;
-    private bool stealth;
+    public int Hp;
+    public int Armor;
+    public float Speed;
+    public int XPGiven;
+    public bool stealth;
 
+    public List<StatusEffects> statusEffects;
     private bool dead = false;
 
-
+    public event System.Action<Projectile> ProjectileHit;
     public void Init(List<GameObject> Path, EnemyController eController)
     {
         this.Path = Path;
@@ -74,14 +75,18 @@ public class GenericEnemy : MonoBehaviour
     {
         if (!dead)
         {
-            lastHit = projectile;
-            Hp -= projectile.damage;
-
-            if (Hp <= 0)
-                Death();
+            ProjectileHit?.Invoke(projectile);
+            lastHit = projectile;            
         }
-        
             
+    }
+
+    public void CalculateDamage(int damageTaken)
+    {
+        Hp -= damageTaken;
+
+        if (Hp <= 0)
+            Death();
     }
 
     private void Death()

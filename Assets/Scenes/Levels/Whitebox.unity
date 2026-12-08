@@ -1137,6 +1137,7 @@ GameObject:
   - component: {fileID: 1112209100}
   - component: {fileID: 1112209102}
   - component: {fileID: 1112209101}
+  - component: {fileID: 1112209103}
   m_Layer: 0
   m_Name: Map
   m_TagString: Untagged
@@ -1231,6 +1232,25 @@ MonoBehaviour:
   - {fileID: 1152263473}
   - {fileID: 354712016}
   - {fileID: 1190495318}
+--- !u!114 &1112209103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1112209098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b2e245434243804d94ceb8b6c8a9a6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Path
+  PathDescription: InnerReversed
+  Nodes:
+  - {fileID: 1190495318}
+  - {fileID: 354712016}
+  - {fileID: 1152263473}
+  - {fileID: 655939908}
+  - {fileID: 426957004}
 --- !u!1 &1152263473 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6259496015473233824, guid: 0b14f5a8f6043fc41be598c8ed6619a3, type: 3}
