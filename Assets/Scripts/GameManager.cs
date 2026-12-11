@@ -12,7 +12,15 @@ public class GameManager : MonoBehaviour
 
     public int MapSize = 5;
     public Level CurrentLevel;
-    public UIController Controller;
+
+
+    /// <summary>
+    /// Events
+    /// </summary>
+    public event System.Action OnMapCompletion;
+    public event System.Action<int> OnGoldChange;
+    public event System.Action<int> OnHPChange;
+    public event System.Action<int,int> OnWaveChange;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,6 +33,10 @@ public class GameManager : MonoBehaviour
 
         _enemyController.Waves = CurrentLevel.Waves;
 
+        OnWaveChange?.Invoke(Wave,MaxWave);
+        OnHPChange?.Invoke(PlayerHP);
+        OnGoldChange?.Invoke(Gold);
+
         _enemyController.StartSpawning(Wave);
     }
     private void WaveCompleted()
@@ -33,6 +45,8 @@ public class GameManager : MonoBehaviour
         {
             Wave++;
             _enemyController.StartSpawning(Wave);
+
+            OnWaveChange?.Invoke(Wave,MaxWave);
         }
         else
         {
@@ -40,21 +54,25 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void RemoveGold(int Gold)
+    {
+        this.Gold -= Gold;
+        OnGoldChange?.Invoke(this.Gold);
+    }
     private void MapComplete()
     {
-        Debug.Log("MapComplete");
+        OnMapCompletion?.Invoke();
     }
 
     public void DamagePlayer(Enemy enemyStats)
     {
         PlayerHP -= enemyStats.playerDamage;
 
-        Debug.Log($"PlayerHP: {PlayerHP}");
+        OnHPChange?.Invoke(PlayerHP);
 
         if (PlayerHP <= 0)
         {
             Time.timeScale = 0;
-            Controller.GameOver();
         }
     }
 }

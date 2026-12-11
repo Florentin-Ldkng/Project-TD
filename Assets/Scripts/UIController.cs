@@ -8,25 +8,41 @@ public class UIController : MonoBehaviour
     public TextMeshProUGUI GoldText;
     public TextMeshProUGUI HpText;
     public GameManager GameManager;
-
     public GameObject GameoverEmpty;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    
+    void Awake()
+    {
+        GameManager.OnHPChange += HPChange;
+        GameManager.OnWaveChange += WaveChange;
+        GameManager.OnGoldChange += GoldChange;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.OnHPChange -= HPChange;
+        GameManager.OnWaveChange -= WaveChange;
+        GameManager.OnGoldChange -= GoldChange;
+    }
+
+    public void GoldChange(int gold)
+    {
+        GoldText.text = $"Gold: {gold}";
+    }
+    public void HPChange(int hp)
     {
         
+        HpText.text = $"Hp: {hp}";
+
+        if (hp <= 0)
+        {
+            GameOver();
+        }
     }
 
-    // Update is called once per frame
-    void FixedUpdate()
+    public void WaveChange(int wave,int maxwave)
     {
-        ChangeBasicsState();
-    }
-
-    public void ChangeBasicsState()
-    {
-        WaveText.text = $"Wave: {GameManager.Wave + 1} / {GameManager.MaxWave + 1}";
-        GoldText.text = $"Gold: {GameManager.Gold}";
-        HpText.text = $"Hp: {GameManager.PlayerHP}";
+        WaveText.text = $"Wave: {wave + 1} / {maxwave + 1}";
     }
 
     public void QuitButton()

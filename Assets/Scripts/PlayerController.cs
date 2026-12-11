@@ -23,22 +23,8 @@ public class PlayerController : MonoBehaviour
     {
         OutlineHelper = new OutlineHelper();
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
-    private void FixedUpdate()
-    {
-
-    }
     public void MouseMove(InputAction.CallbackContext context)
     {
-        // read the value for the "move" action each event call
-        //Debug.Log(context.ReadValue<Vector2>());+
-
         Vector2 ContextValue = context.ReadValue<Vector2>();
 
         if (Vector2.Distance(lastPosition, ContextValue) < 50f)
@@ -118,7 +104,7 @@ public class PlayerController : MonoBehaviour
 
                 prevGameobject = currGameobject;
 
-                _gameManager.Gold -= 10;
+                _gameManager.RemoveGold(10);
 
             }
         }
