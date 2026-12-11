@@ -42,6 +42,11 @@ public class GameManager : MonoBehaviour
     }
     private void WaveCompleted()
     {
+        if (PlayerHP <= 0)
+        {
+            return;
+        }
+
         if (Wave < MaxWave)
         {
             Wave++;

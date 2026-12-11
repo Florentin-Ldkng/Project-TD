@@ -544,6 +544,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 8d4838b8-0220-4805-9b21-c9ec22a57fc0
     m_ActionName: 'Player/RightClick[/Mouse/rightButton]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 295031815}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: EscapePress
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 9dccec0f-24ff-4da3-b8d7-575a7064d1c4
+    m_ActionName: 'Player/Escape[/Keyboard/escape]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -1319,7 +1335,7 @@ MonoBehaviour:
   GoldText: {fileID: 618383507}
   HpText: {fileID: 979813993}
   GameManager: {fileID: 295031812}
-  PlayerController: {fileID: 0}
+  PlayerController: {fileID: 295031815}
   GameoverEmpty: {fileID: 995802984}
 --- !u!4 &903889605 stripped
 Transform:

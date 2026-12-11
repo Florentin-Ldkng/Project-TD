@@ -48,9 +48,7 @@ public class GenericEnemy : MonoBehaviour
         if (animator.GetCurrentAnimatorStateInfo(0).IsName(walkClip.name))
         {
             this.transform.Translate((Vector3.forward * Speed) * Time.deltaTime);
-        }
-
-        
+        }        
     }
 
     private void OnTriggerEnter(Collider other)

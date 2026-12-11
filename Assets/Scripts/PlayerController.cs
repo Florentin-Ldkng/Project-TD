@@ -13,12 +13,11 @@ public class PlayerController : MonoBehaviour
     private Ray ray;
     public GameObject currGameobject;
     public GameObject prevGameobject;
-
     public List<GameObject> TowerPrefabs;
-
     public GameObject towerEmpty;
     private Vector2 lastPosition;
     private bool InteractionBlock = false;
+    public event System.Action EscPress;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -147,4 +146,15 @@ public class PlayerController : MonoBehaviour
         InteractionBlock = true;
     }
 
+    public void InteractionController(bool interactionBlock)
+    {
+        this.InteractionBlock = interactionBlock;
+    }
+    public void EscapePress(InputAction.CallbackContext context)
+    {
+        if (context.ReadValueAsButton())
+        {
+            EscPress?.Invoke();
+        }
+    }
 }

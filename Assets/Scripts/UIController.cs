@@ -11,6 +11,7 @@ public class UIController : MonoBehaviour
     public GameManager GameManager;
     public PlayerController PlayerController;
     public GameObject GameoverEmpty;
+    public GameObject PauseEmpty;
     private UiStates currUiState;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
@@ -20,6 +21,7 @@ public class UIController : MonoBehaviour
         GameManager.OnWaveChange += WaveChange;
         GameManager.OnGoldChange += GoldChange;
         GameManager.OnGameOver += GameOver;
+        PlayerController.EscPress += EscapeLogic;
 
         currUiState = UiStates.BaseState;
     }
@@ -30,6 +32,7 @@ public class UIController : MonoBehaviour
         GameManager.OnWaveChange -= WaveChange;
         GameManager.OnGoldChange -= GoldChange;
         GameManager.OnGameOver -= GameOver;
+        PlayerController.EscPress -= EscapeLogic;
     }
 
     public void GoldChange(int gold)
@@ -63,6 +66,35 @@ public class UIController : MonoBehaviour
     {
         GameoverEmpty.SetActive(true);
         currUiState = UiStates.DeathScreen;
+    }
+
+    public void EscapeLogic()
+    {
+        switch (currUiState)
+        {
+            case UiStates.DeathScreen:
+                QuitButton();
+                break;
+            case UiStates.PauseMenu:
+                PauseEmpty.SetActive(false);
+                PlayerController.InteractionController(false);
+                Time.timeScale = 1f;
+                currUiState = UiStates.BaseState;
+                break;
+            case UiStates.TowerBuildMenu:
+                break;
+            case UiStates.TowerUpgradeMenu:
+                break;
+            case UiStates.BaseState:
+                Time.timeScale = 0f;
+                PlayerController.InteractionController(true);
+                PauseEmpty.SetActive(true);
+                currUiState = UiStates.PauseMenu;
+                break;
+            default:
+                Debug.LogError("Ui in Unknown State at Esc Press");
+                break;
+        }
     }
 }
 

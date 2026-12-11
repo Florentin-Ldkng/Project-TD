@@ -56,6 +56,10 @@ public class EnemyController : MonoBehaviour
 
     public void RemoveEnemy(GameObject enemy,DeathType dType, Enemy enemyStats)  //Yes i left the name because its funny ;)
     {
+        if (dType == DeathType.EndOfMap)
+        {
+            gameManager.DamagePlayer(enemyStats);
+        }
 
         OnEnemyRemoved?.Invoke(enemy);
 
@@ -67,10 +71,7 @@ public class EnemyController : MonoBehaviour
             activeEnemies.Clear();
         }
 
-        if (dType == DeathType.EndOfMap)
-        {
-            gameManager.DamagePlayer(enemyStats);
-        }
+        
     }
 
 }
