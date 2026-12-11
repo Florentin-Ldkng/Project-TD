@@ -1,3 +1,4 @@
+using Steamworks;
 using System;
 using TMPro;
 using UnityEngine;
@@ -8,11 +9,18 @@ public class UIController : MonoBehaviour
     public TextMeshProUGUI WaveText;
     public TextMeshProUGUI GoldText;
     public TextMeshProUGUI HpText;
+    public TextMeshProUGUI XpText;
     public GameManager GameManager;
     public PlayerController PlayerController;
     public GameObject GameoverEmpty;
     public GameObject PauseEmpty;
+    public GameObject TowerUpgradeEmpty;
+    public GameObject TowerPlacementEmpty;
     private UiStates currUiState;
+
+    private TowerGeneric towerGeneric;
+    private GameObject Tile;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
     void OnEnable()
@@ -22,6 +30,7 @@ public class UIController : MonoBehaviour
         GameManager.OnGoldChange += GoldChange;
         GameManager.OnGameOver += GameOver;
         PlayerController.EscPress += EscapeLogic;
+        PlayerController.OnTileFocused += TowerMenus;
 
         currUiState = UiStates.BaseState;
     }
@@ -33,6 +42,7 @@ public class UIController : MonoBehaviour
         GameManager.OnGoldChange -= GoldChange;
         GameManager.OnGameOver -= GameOver;
         PlayerController.EscPress -= EscapeLogic;
+        PlayerController.OnTileFocused -= TowerMenus;
     }
 
     public void GoldChange(int gold)
@@ -64,6 +74,8 @@ public class UIController : MonoBehaviour
 
     public void GameOver()
     {
+        TowerPlacementEmpty.SetActive(false);
+        TowerUpgradeEmpty.SetActive(false);
         GameoverEmpty.SetActive(true);
         currUiState = UiStates.DeathScreen;
     }
@@ -82,8 +94,17 @@ public class UIController : MonoBehaviour
                 currUiState = UiStates.BaseState;
                 break;
             case UiStates.TowerBuildMenu:
+                TowerPlacementEmpty.SetActive(false);
+                PlayerController.FocusController(false);
+                currUiState = UiStates.BaseState;
                 break;
             case UiStates.TowerUpgradeMenu:
+                TowerUpgradeEmpty.SetActive(false);
+                PlayerController.FocusController(false);
+                towerGeneric.OnXPGain -= RefreshTowerUpgadeUI;
+                towerGeneric = null;
+                Tile = null;
+                currUiState = UiStates.BaseState;
                 break;
             case UiStates.BaseState:
                 Time.timeScale = 0f;
@@ -95,6 +116,71 @@ public class UIController : MonoBehaviour
                 Debug.LogError("Ui in Unknown State at Esc Press");
                 break;
         }
+    }
+
+    public void TowerMenus(string tileType, GameObject tile)
+    {
+        switch (tileType)
+        {
+            case "Placeable":
+                TowerPlacementEmpty.SetActive(true);
+                currUiState = UiStates.TowerBuildMenu;
+                break;
+            case "Tower":
+                towerGeneric = tile.GetComponentInParent<TowerGeneric>();
+                this.Tile = tile;
+                RefreshTowerUpgadeUI(towerGeneric.XP, towerGeneric.XPThreshhold);
+                towerGeneric.OnXPGain += RefreshTowerUpgadeUI;
+                TowerUpgradeEmpty.SetActive(true);
+                currUiState = UiStates.TowerUpgradeMenu;
+                break;
+            default:
+                break;
+        }
+    }
+    public void PlaceTower()
+    {
+        if (GameManager.Gold >= 10)
+        {
+            PlayerController.PlaceTower();
+            EscapeLogic();
+        }
+        
+    }
+
+    public void LevelUpTower()
+    {
+        if (GameManager.Gold >= towerGeneric.UpgradeCost && towerGeneric.readyToLevelUp)
+        {
+            GameManager.RemoveGold(5);
+            towerGeneric.LevelUp();
+            RefreshTowerUpgadeUI(towerGeneric.XP, towerGeneric.XPThreshhold);
+        }
+    }
+
+    public void DestroyTower()
+    {
+        for (int i = 0; i < towerGeneric.CurrentLevel; i++)
+        {
+            GameManager.AddGold(towerGeneric.TowerBaseStats[i].UpgradeCost);
+        }
+        GameManager.AddGold(10);
+
+        PlayerController.DeleteTower();
+
+        EscapeLogic();
+    }
+    private void RefreshTowerUpgadeUI(int XP, int XPThreshold)
+    {
+        if (XP >= XPThreshold)
+        {
+            XpText.color = Color.green;
+        }
+        else
+        {
+            XpText.color = Color.white;
+        }
+        XpText.text = $"{XP} / {XPThreshold}";
     }
 }
 

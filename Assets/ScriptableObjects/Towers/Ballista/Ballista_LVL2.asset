@@ -21,3 +21,4 @@ MonoBehaviour:
   MaxTargets: 0
   DamageAllocation: 0
   XPThreshhold: 150
+  UpgradeCost: 10

@@ -15,14 +15,19 @@ public class PlayerController : MonoBehaviour
     public GameObject prevGameobject;
     public List<GameObject> TowerPrefabs;
     public GameObject towerEmpty;
+    public GameObject mapEmpty;
     private Vector2 lastPosition;
     private bool InteractionBlock = false;
+    private bool focusLock = false;
+
     public event System.Action EscPress;
+    public event System.Action<string, GameObject> OnTileFocused;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         OutlineHelper = new OutlineHelper();
         InteractionBlock = false;
+        focusLock = false;
     }
 
     public void OnEnable()
@@ -44,11 +49,71 @@ public class PlayerController : MonoBehaviour
         }
 
         lastPosition = ContextValue;
+        
+        if (focusLock)
+        {
+            return;
+        }
 
+        TileFinder(lastPosition);
+
+        //if (_camera != null)
+        //{
+        //    ray = _camera.ScreenPointToRay(ContextValue);
+        //}
+
+        //RaycastHit hit;
+
+        
+
+        //if (Physics.Raycast(ray, out hit, 100, OutlineHelper.layerMask))
+        //{
+        //    if (hit.collider.gameObject.CompareTag("Placeable") || hit.collider.gameObject.CompareTag("Tower"))
+        //    {
+        //        if (hit.collider.gameObject != currGameobject)
+        //        {
+        //            currGameobject = hit.collider.gameObject;
+
+        //            OutlineHelper.SetIndex(currGameobject, true);
+
+
+        //            if (prevGameobject != null)
+        //            {
+        //                OutlineHelper.SetIndex(prevGameobject, false);
+        //            }
+
+        //            prevGameobject = currGameobject;
+        //        }
+
+        //    }
+        //    else
+        //    {
+        //        if (prevGameobject != null)
+        //        {
+        //            OutlineHelper.SetIndex(prevGameobject, false);
+        //            currGameobject = null;
+        //            prevGameobject = null;
+        //        }
+        //    }
+
+        //}
+        //else
+        //{
+        //    if (prevGameobject != null)
+        //    {
+        //        OutlineHelper.SetIndex(prevGameobject, false);
+        //        currGameobject = null;
+        //        prevGameobject = null;
+        //    }
+        //}
+    }
+
+    private void TileFinder(Vector2 mousePosition)
+    {
         if (_camera != null)
         {
-            ray = _camera.ScreenPointToRay(ContextValue);
-        }
+            ray = _camera.ScreenPointToRay(mousePosition);
+        }       
 
         RaycastHit hit;
 
@@ -95,50 +160,70 @@ public class PlayerController : MonoBehaviour
     }
     public void MouseClick(InputAction.CallbackContext context)
     {
-        if (InteractionBlock)
+        if (InteractionBlock || focusLock)
         {
             return;
         }
 
-        if (currGameobject != null && _gameManager.Gold >= 10)
+        if (currGameobject != null)
         {
-            if (context.ReadValueAsButton() && currGameobject.CompareTag("Placeable"))
+            if (context.ReadValueAsButton())
             {
-                var tempBuffer = Instantiate(TowerPrefabs[0], currGameobject.transform.position, Quaternion.identity);
-
-                tempBuffer.transform.SetParent(towerEmpty.transform, true);
-
-                tempBuffer.GetComponentInChildren<TowerDetection>().Init(_enemyController);
-
-                currGameobject.transform.SetParent(tempBuffer.transform, true);
-
-                OutlineHelper.SetIndex(currGameobject, false);
-
-                currGameobject.tag = "Tower";
-
-                OutlineHelper.SetIndex(currGameobject, true);
-
-                prevGameobject = currGameobject;
-
-                _gameManager.RemoveGold(10);
-
+                if (currGameobject.CompareTag("Placeable") || currGameobject.CompareTag("Tower"))
+                {
+                    FocusController(true);
+                    OnTileFocused?.Invoke(currGameobject.tag,currGameobject);
+                }            
             }
         }
     }
 
+    public void PlaceTower()
+    {
+        var tempBuffer = Instantiate(TowerPrefabs[0], currGameobject.transform.position, Quaternion.identity);
+        
+        tempBuffer.transform.SetParent(towerEmpty.transform, true);
+        
+        tempBuffer.GetComponentInChildren<TowerDetection>().Init(_enemyController);
+        
+        currGameobject.transform.SetParent(tempBuffer.transform, true);
+        
+        OutlineHelper.SetIndex(currGameobject, false);
+        
+        currGameobject.tag = "Tower";
+        
+        OutlineHelper.SetIndex(currGameobject, true);
+        
+        prevGameobject = currGameobject;
+        
+        _gameManager.RemoveGold(10);
+
+        FocusController(false);
+    }
+
+    public void DeleteTower()
+    {
+        var tempTower = currGameobject.transform.parent.gameObject;
+
+        currGameobject.transform.SetParent(towerEmpty.transform, true);        
+        
+        currGameobject.tag = "Placeable";
+
+        Destroy(tempTower);
+    }
     public void RightMouseClick(InputAction.CallbackContext context)
     {
-        if (InteractionBlock)
-        {
-            return;
-        }
-        if (currGameobject != null)
-        {
-            if (context.ReadValueAsButton() && currGameobject.CompareTag("Tower"))
-            {
-                currGameobject.transform.parent.Rotate(Vector3.up * 90);
-            }
-        }
+        //if (InteractionBlock)
+        //{
+        //    return;
+        //}
+        //if (currGameobject != null)
+        //{
+        //    if (context.ReadValueAsButton() && currGameobject.CompareTag("Tower"))
+        //    {
+        //        currGameobject.transform.parent.Rotate(Vector3.up * 90);
+        //    }
+        //}
     }
 
     private void GameOver()
@@ -149,6 +234,16 @@ public class PlayerController : MonoBehaviour
     public void InteractionController(bool interactionBlock)
     {
         this.InteractionBlock = interactionBlock;
+    }
+
+    public void FocusController(bool focusLock)
+    {
+        this.focusLock = focusLock;
+
+        if (!focusLock && !InteractionBlock)
+        {
+            TileFinder(Mouse.current.position.ReadValue());
+        }
     }
     public void EscapePress(InputAction.CallbackContext context)
     {

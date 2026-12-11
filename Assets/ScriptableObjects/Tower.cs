@@ -18,4 +18,5 @@ public class Tower : ScriptableObject
     [Range(0,100)]
     public int DamageAllocation;
     public int XPThreshhold;
+    public int UpgradeCost;
 }

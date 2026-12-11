@@ -65,6 +65,11 @@ public class GameManager : MonoBehaviour
         this.Gold -= Gold;
         OnGoldChange?.Invoke(this.Gold);
     }
+    public void AddGold(int Gold)
+    {
+        this.Gold += Gold;
+        OnGoldChange?.Invoke(this.Gold);
+    }
     private void MapComplete()
     {
         OnMapCompletion?.Invoke();
