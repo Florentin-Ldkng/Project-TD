@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,7 +9,9 @@ public class UIController : MonoBehaviour
     public TextMeshProUGUI GoldText;
     public TextMeshProUGUI HpText;
     public GameManager GameManager;
+    public PlayerController PlayerController;
     public GameObject GameoverEmpty;
+    private UiStates currUiState;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
     void OnEnable()
@@ -17,6 +20,8 @@ public class UIController : MonoBehaviour
         GameManager.OnWaveChange += WaveChange;
         GameManager.OnGoldChange += GoldChange;
         GameManager.OnGameOver += GameOver;
+
+        currUiState = UiStates.BaseState;
     }
 
     private void OnDisable()
@@ -57,5 +62,15 @@ public class UIController : MonoBehaviour
     public void GameOver()
     {
         GameoverEmpty.SetActive(true);
+        currUiState = UiStates.DeathScreen;
     }
+}
+
+enum UiStates
+{
+    DeathScreen,
+    PauseMenu,
+    TowerBuildMenu,
+    TowerUpgradeMenu,
+    BaseState
 }

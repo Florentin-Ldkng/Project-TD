@@ -18,16 +18,28 @@ public class PlayerController : MonoBehaviour
 
     public GameObject towerEmpty;
     private Vector2 lastPosition;
+    private bool InteractionBlock = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         OutlineHelper = new OutlineHelper();
+        InteractionBlock = false;
+    }
+
+    public void OnEnable()
+    {
+        _gameManager.OnGameOver += GameOver;
+    }
+
+    public void OnDisable()
+    {
+        _gameManager.OnGameOver -= GameOver;
     }
     public void MouseMove(InputAction.CallbackContext context)
     {
         Vector2 ContextValue = context.ReadValue<Vector2>();
 
-        if (Vector2.Distance(lastPosition, ContextValue) < 50f)
+        if (Vector2.Distance(lastPosition, ContextValue) < 50f || InteractionBlock)
         {
             return;
         }
@@ -84,6 +96,11 @@ public class PlayerController : MonoBehaviour
     }
     public void MouseClick(InputAction.CallbackContext context)
     {
+        if (InteractionBlock)
+        {
+            return;
+        }
+
         if (currGameobject != null && _gameManager.Gold >= 10)
         {
             if (context.ReadValueAsButton() && currGameobject.CompareTag("Placeable"))
@@ -112,6 +129,10 @@ public class PlayerController : MonoBehaviour
 
     public void RightMouseClick(InputAction.CallbackContext context)
     {
+        if (InteractionBlock)
+        {
+            return;
+        }
         if (currGameobject != null)
         {
             if (context.ReadValueAsButton() && currGameobject.CompareTag("Tower"))
@@ -119,6 +140,11 @@ public class PlayerController : MonoBehaviour
                 currGameobject.transform.parent.Rotate(Vector3.up * 90);
             }
         }
+    }
+
+    private void GameOver()
+    {
+        InteractionBlock = true;
     }
 
 }
