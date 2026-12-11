@@ -143,7 +143,7 @@ public class PlayerController : MonoBehaviour
 
     private void GameOver()
     {
-        InteractionBlock = true;
+        InteractionController(false);
     }
 
     public void InteractionController(bool interactionBlock)
