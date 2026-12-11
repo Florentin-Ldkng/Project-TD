@@ -11,11 +11,12 @@ public class UIController : MonoBehaviour
     public GameObject GameoverEmpty;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
-    void Awake()
+    void OnEnable()
     {
         GameManager.OnHPChange += HPChange;
         GameManager.OnWaveChange += WaveChange;
         GameManager.OnGoldChange += GoldChange;
+        GameManager.OnGameOver += GameOver;
     }
 
     private void OnDisable()
@@ -23,6 +24,7 @@ public class UIController : MonoBehaviour
         GameManager.OnHPChange -= HPChange;
         GameManager.OnWaveChange -= WaveChange;
         GameManager.OnGoldChange -= GoldChange;
+        GameManager.OnGameOver -= GameOver;
     }
 
     public void GoldChange(int gold)
@@ -30,14 +32,8 @@ public class UIController : MonoBehaviour
         GoldText.text = $"Gold: {gold}";
     }
     public void HPChange(int hp)
-    {
-        
-        HpText.text = $"Hp: {hp}";
-
-        if (hp <= 0)
-        {
-            GameOver();
-        }
+    {        
+        HpText.text = $"Hp: {Mathf.Max(0,hp)}";
     }
 
     public void WaveChange(int wave,int maxwave)
@@ -52,9 +48,10 @@ public class UIController : MonoBehaviour
 
     public void RetryButton()
     {
-        var mrpenis = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene(mrpenis);
         Time.timeScale = 1.0f;
+        var SceneBuffer = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(SceneBuffer);
+        
     }
 
     public void GameOver()

@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     /// Events
     /// </summary>
     public event System.Action OnMapCompletion;
+    public event System.Action OnGameOver;
     public event System.Action<int> OnGoldChange;
     public event System.Action<int> OnHPChange;
     public event System.Action<int,int> OnWaveChange;
@@ -73,6 +74,7 @@ public class GameManager : MonoBehaviour
         if (PlayerHP <= 0)
         {
             Time.timeScale = 0;
+            OnGameOver?.Invoke();
         }
     }
 }
