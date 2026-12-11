@@ -10,6 +10,8 @@ public class UIController : MonoBehaviour
     public TextMeshProUGUI GoldText;
     public TextMeshProUGUI HpText;
     public TextMeshProUGUI XpText;
+    public TextMeshProUGUI UpgradeGoldText;
+    public TextMeshProUGUI GameoverText;
     public GameManager GameManager;
     public PlayerController PlayerController;
     public GameObject GameoverEmpty;
@@ -29,6 +31,7 @@ public class UIController : MonoBehaviour
         GameManager.OnWaveChange += WaveChange;
         GameManager.OnGoldChange += GoldChange;
         GameManager.OnGameOver += GameOver;
+        GameManager.OnMapCompletion += GameOver;
         PlayerController.EscPress += EscapeLogic;
         PlayerController.OnTileFocused += TowerMenus;
 
@@ -41,6 +44,7 @@ public class UIController : MonoBehaviour
         GameManager.OnWaveChange -= WaveChange;
         GameManager.OnGoldChange -= GoldChange;
         GameManager.OnGameOver -= GameOver;
+        GameManager.OnMapCompletion -= GameOver;
         PlayerController.EscPress -= EscapeLogic;
         PlayerController.OnTileFocused -= TowerMenus;
     }
@@ -74,6 +78,14 @@ public class UIController : MonoBehaviour
 
     public void GameOver()
     {
+        if (GameManager.PlayerHP > 0)
+        {
+            GameoverText.text = "You Won";
+        }
+        else
+        {
+            GameoverText.text = "Game Over";
+        }
         TowerPlacementEmpty.SetActive(false);
         TowerUpgradeEmpty.SetActive(false);
         GameoverEmpty.SetActive(true);
@@ -130,6 +142,7 @@ public class UIController : MonoBehaviour
                 towerGeneric = tile.GetComponentInParent<TowerGeneric>();
                 this.Tile = tile;
                 RefreshTowerUpgadeUI(towerGeneric.XP, towerGeneric.XPThreshhold);
+                UpgradeGoldText.text = $"{towerGeneric.UpgradeCost}G";
                 towerGeneric.OnXPGain += RefreshTowerUpgadeUI;
                 TowerUpgradeEmpty.SetActive(true);
                 currUiState = UiStates.TowerUpgradeMenu;
@@ -155,6 +168,7 @@ public class UIController : MonoBehaviour
             GameManager.RemoveGold(5);
             towerGeneric.LevelUp();
             RefreshTowerUpgadeUI(towerGeneric.XP, towerGeneric.XPThreshhold);
+            UpgradeGoldText.text = $"{towerGeneric.UpgradeCost}G";
         }
     }
 
