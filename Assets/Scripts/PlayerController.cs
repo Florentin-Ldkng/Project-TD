@@ -55,57 +55,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        TileFinder(lastPosition);
-
-        //if (_camera != null)
-        //{
-        //    ray = _camera.ScreenPointToRay(ContextValue);
-        //}
-
-        //RaycastHit hit;
-
-        
-
-        //if (Physics.Raycast(ray, out hit, 100, OutlineHelper.layerMask))
-        //{
-        //    if (hit.collider.gameObject.CompareTag("Placeable") || hit.collider.gameObject.CompareTag("Tower"))
-        //    {
-        //        if (hit.collider.gameObject != currGameobject)
-        //        {
-        //            currGameobject = hit.collider.gameObject;
-
-        //            OutlineHelper.SetIndex(currGameobject, true);
-
-
-        //            if (prevGameobject != null)
-        //            {
-        //                OutlineHelper.SetIndex(prevGameobject, false);
-        //            }
-
-        //            prevGameobject = currGameobject;
-        //        }
-
-        //    }
-        //    else
-        //    {
-        //        if (prevGameobject != null)
-        //        {
-        //            OutlineHelper.SetIndex(prevGameobject, false);
-        //            currGameobject = null;
-        //            prevGameobject = null;
-        //        }
-        //    }
-
-        //}
-        //else
-        //{
-        //    if (prevGameobject != null)
-        //    {
-        //        OutlineHelper.SetIndex(prevGameobject, false);
-        //        currGameobject = null;
-        //        prevGameobject = null;
-        //    }
-        //}
+        TileFinder(lastPosition);        
     }
 
     private void TileFinder(Vector2 mousePosition)
@@ -228,7 +178,7 @@ public class PlayerController : MonoBehaviour
 
     private void GameOver()
     {
-        InteractionController(false);
+        InteractionController(true);
     }
 
     public void InteractionController(bool interactionBlock)

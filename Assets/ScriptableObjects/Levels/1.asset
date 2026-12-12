@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37ffa0ca5303d0446841cc0358453fa3, type: 3}
   m_Name: 1
   m_EditorClassIdentifier: Assembly-CSharp::Level
-  Name: Tutorial
+  Name: Whitebox
   LevelID: 1
   PlayerHP: 5
   Waves:
@@ -20,4 +20,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4d2e5d7ba1991464a9525e813db61850, type: 2}
   - {fileID: 11400000, guid: 4d2e5d7ba1991464a9525e813db61850, type: 2}
   - {fileID: 11400000, guid: 4d2e5d7ba1991464a9525e813db61850, type: 2}
-  Gold: 15
+  Gold: 100

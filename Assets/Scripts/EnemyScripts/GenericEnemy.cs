@@ -73,8 +73,8 @@ public class GenericEnemy : MonoBehaviour
     {
         if (!dead)
         {
-            ProjectileHit?.Invoke(projectile);
-            lastHit = projectile;            
+            lastHit = projectile;
+            ProjectileHit?.Invoke(projectile);       
         }
             
     }

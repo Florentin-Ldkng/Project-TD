@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -72,7 +73,7 @@ public class GameManager : MonoBehaviour
     }
     private void MapComplete()
     {
-        OnMapCompletion?.Invoke();
+        StartCoroutine(MapCompletion(2));
     }
 
     public void DamagePlayer(Enemy enemyStats)
@@ -86,6 +87,13 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 0;
             OnGameOver?.Invoke();
         }
+    }
+
+    private IEnumerator MapCompletion(int sec)
+    {
+        yield return new WaitForSeconds(sec);
+        Time.timeScale = 0;
+        OnMapCompletion?.Invoke();
     }
 }
 

@@ -65,7 +65,7 @@ public class UIController : MonoBehaviour
 
     public void QuitButton()
     {
-        Application.Quit();
+        SceneManager.LoadScene(0);
     }
 
     public void RetryButton()
@@ -89,6 +89,8 @@ public class UIController : MonoBehaviour
         TowerPlacementEmpty.SetActive(false);
         TowerUpgradeEmpty.SetActive(false);
         GameoverEmpty.SetActive(true);
+        PlayerController.InteractionController(true);
+
         currUiState = UiStates.DeathScreen;
     }
 
