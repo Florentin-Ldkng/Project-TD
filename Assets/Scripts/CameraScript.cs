@@ -16,6 +16,9 @@ public class CameraScript : MonoBehaviour
     public Vector3 scrollVector = Vector3.zero;
     public Vector3 scrollActual = Vector3.zero;
 
+    public float heightMax;
+    public float zMax,zMin;
+    public float xMax,xMin;
     float lastDirection = 0;
         // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,7 +39,7 @@ public class CameraScript : MonoBehaviour
         actual = Vector3.SmoothDamp(current, moveVector + scrollVector, ref test , .07f);
 
         this.transform.Translate(actual, Space.World);
-        this.transform.position = new Vector3(this.transform.position.x,Mathf.Clamp(this.transform.position.y, 10, GameManager.MapSize * 10),this.transform.position.z);
+        this.transform.position = new Vector3(Mathf.Clamp(this.transform.position.x, xMin, xMax), Mathf.Clamp(this.transform.position.y, 10, heightMax), Mathf.Clamp(this.transform.position.z, zMin, zMax));
                 
         current = actual;
 

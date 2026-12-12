@@ -91,6 +91,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f7eb2d70298750a4f9c5f7595b34e526, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5319557391547819811}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f7eb2d70298750a4f9c5f7595b34e526, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8215273562652345745}
   m_SourcePrefab: {fileID: 100100000, guid: f7eb2d70298750a4f9c5f7595b34e526, type: 3}
 --- !u!1 &8292499807560004890 stripped
 GameObject:
@@ -151,6 +154,12 @@ MonoBehaviour:
   walkClip: {fileID: 4641707765673729118, guid: f7eb2d70298750a4f9c5f7595b34e526, type: 3}
   cCollider: {fileID: 5319557391547819811}
   eController: {fileID: 0}
+  Hp: 0
+  Armor: 0
+  Speed: 0
+  XPGiven: 0
+  stealth: 0
+  statusEffects: 
 --- !u!54 &2617771140839984933
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -201,3 +210,33 @@ CapsuleCollider:
   m_Height: 1.2180969
   m_Direction: 1
   m_Center: {x: 0, y: 0.53344053, z: 0}
+--- !u!114 &-8215273562652345745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8292499807560004890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4514836c43f87844a5d5486a6cee028, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrassInteractor
+  disableWhenIdle: 1
+  pushRate: 6
+  maxPushStrength: 2
+  customInteractionMesh: {fileID: 0}
+  customMeshQuality: 1
+  movementThreshold: 0.5
+  speedSmoothing: 0.3
+  detectionRadius: 1
+  interactionTransformOverride: {fileID: 0}
+  nonMotionInfluenceDuration: 0.35
+  positionOffset: {x: 0, y: 0, z: 0}
+  showGizmos: 1
+  onStartedMoving:
+    m_PersistentCalls:
+      m_Calls: []
+  onStoppedMoving:
+    m_PersistentCalls:
+      m_Calls: []

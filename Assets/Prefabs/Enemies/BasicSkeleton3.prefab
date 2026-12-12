@@ -764,6 +764,7 @@ GameObject:
   - component: {fileID: 4450336772862658653}
   - component: {fileID: 947312140669601723}
   - component: {fileID: 6864149873259312356}
+  - component: {fileID: 9112029605790783671}
   m_Layer: 0
   m_Name: BasicSkeleton3
   m_TagString: Enemy
@@ -842,6 +843,12 @@ MonoBehaviour:
   walkClip: {fileID: 6726838357633260387, guid: 61e785e6cf610f94bba55b1346cb2404, type: 3}
   cCollider: {fileID: 6864149873259312356}
   eController: {fileID: 0}
+  Hp: 0
+  Armor: 0
+  Speed: 0
+  XPGiven: 0
+  stealth: 0
+  statusEffects: 
 --- !u!54 &947312140669601723
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -892,6 +899,36 @@ CapsuleCollider:
   m_Height: 2.2000005
   m_Direction: 1
   m_Center: {x: 0, y: 0.9999998, z: 0}
+--- !u!114 &9112029605790783671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2439763379091947011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4514836c43f87844a5d5486a6cee028, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrassInteractor
+  disableWhenIdle: 1
+  pushRate: 6
+  maxPushStrength: 2
+  customInteractionMesh: {fileID: 0}
+  customMeshQuality: 1
+  movementThreshold: 0.5
+  speedSmoothing: 0.3
+  detectionRadius: 1
+  interactionTransformOverride: {fileID: 0}
+  nonMotionInfluenceDuration: 0.35
+  positionOffset: {x: 0, y: 0, z: 0}
+  showGizmos: 1
+  onStartedMoving:
+    m_PersistentCalls:
+      m_Calls: []
+  onStoppedMoving:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2521989528308892450
 GameObject:
   m_ObjectHideFlags: 0
