@@ -17,6 +17,7 @@ public class EnemyController : MonoBehaviour
     private int spawningDone = 0;
 
     public event System.Action<GameObject> OnEnemyRemoved;
+    public event System.Action<List<EnemyOrder>> OnStartSpawning;
 
     public void Start()
     {
@@ -29,6 +30,8 @@ public class EnemyController : MonoBehaviour
         
         activeWave = Waves[Wave];
         enemyList = activeWave.EnemyOrders;
+
+        OnStartSpawning?.Invoke(enemyList);
 
         for (int i = 0; i < enemyList.Count; i++)
         {

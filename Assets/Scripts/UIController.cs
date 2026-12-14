@@ -1,8 +1,12 @@
+using NUnit.Framework;
 using Steamworks;
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class UIController : MonoBehaviour
 {
@@ -11,17 +15,25 @@ public class UIController : MonoBehaviour
     public TextMeshProUGUI HpText;
     public TextMeshProUGUI XpText;
     public TextMeshProUGUI UpgradeGoldText;
-    public TextMeshProUGUI GameoverText;
+    public TextMeshProUGUI SpawningSubtext;
+    public Slider HealthSlider;
     public GameManager GameManager;
+    public EnemyController EnemyController;
     public PlayerController PlayerController;
     public GameObject GameoverEmpty;
+    public GameObject GameoverText;
+    public GameObject YouWonText;
     public GameObject PauseEmpty;
     public GameObject TowerUpgradeEmpty;
     public GameObject TowerPlacementEmpty;
+    public GameObject NormalStateEmpty;
+    public GameObject Flag;
     private UiStates currUiState;
 
     private TowerGeneric towerGeneric;
     private GameObject Tile;
+
+    private int Enemies;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
@@ -34,8 +46,10 @@ public class UIController : MonoBehaviour
         GameManager.OnMapCompletion += GameOver;
         PlayerController.EscPress += EscapeLogic;
         PlayerController.OnTileFocused += TowerMenus;
+        EnemyController.OnStartSpawning += StartSpawning;
 
         currUiState = UiStates.BaseState;
+
     }
 
     private void OnDisable()
@@ -47,20 +61,33 @@ public class UIController : MonoBehaviour
         GameManager.OnMapCompletion -= GameOver;
         PlayerController.EscPress -= EscapeLogic;
         PlayerController.OnTileFocused -= TowerMenus;
+        EnemyController.OnStartSpawning -= StartSpawning;
     }
 
+    public void StartSpawning(List<EnemyOrder> orders)
+    {
+        Enemies = 0;
+
+        foreach (EnemyOrder order in orders)
+        {
+            Enemies += order.Enemies.Count;
+        }
+
+        StartCoroutine(SpawningText());
+    }
     public void GoldChange(int gold)
     {
-        GoldText.text = $"Gold: {gold}";
+        GoldText.text = $"{gold}";
     }
     public void HPChange(int hp)
     {        
-        HpText.text = $"Hp: {Mathf.Max(0,hp)}";
+        HpText.text = $"{Mathf.Max(0,hp)}";
+        HealthSlider.value = Mathf.Max(0, hp);
     }
 
     public void WaveChange(int wave,int maxwave)
-    {
-        WaveText.text = $"Wave: {wave + 1} / {maxwave + 1}";
+    {        
+        WaveText.text = $"Wave: {wave + 1} / {maxwave + 1}"; 
     }
 
     public void QuitButton()
@@ -78,13 +105,14 @@ public class UIController : MonoBehaviour
 
     public void GameOver()
     {
+        NormalStateEmpty.SetActive(false);
         if (GameManager.PlayerHP > 0)
         {
-            GameoverText.text = "You Won";
+            YouWonText.SetActive(true);
         }
         else
         {
-            GameoverText.text = "Game Over";
+            GameoverText.SetActive(true);
         }
         TowerPlacementEmpty.SetActive(false);
         TowerUpgradeEmpty.SetActive(false);
@@ -197,6 +225,37 @@ public class UIController : MonoBehaviour
             XpText.color = Color.white;
         }
         XpText.text = $"{XP} / {XPThreshold}";
+    }
+
+    private IEnumerator SpawningText()
+    {
+        SpawningSubtext.text = $"Spawning {Enemies} Enemies";
+
+        yield return new WaitForSeconds(.5f);
+        var rt = (RectTransform)Flag.transform;
+        float duration = 0.5f;
+
+        for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
+        {
+            float y = Mathf.Lerp(220f, 149f, time / duration);
+            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y);
+            yield return null;
+        }
+
+        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, 149f);
+
+        yield return new WaitForSeconds(5);
+
+        duration = 0.5f;
+
+        for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
+        {
+            float y = Mathf.Lerp(149f, 220f, time / duration);
+            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y);
+            yield return null;
+        }
+
+        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, 220f);
     }
 }
 
