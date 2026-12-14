@@ -1,3 +1,4 @@
+using DamageNumbersPro;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,7 +13,7 @@ public class GenericEnemy : MonoBehaviour
     public AnimationClip walkClip;
     public CapsuleCollider cCollider;
     public EnemyController eController;
-
+    public DamageNumber damageNumber;
     public int Hp;
     public int Armor;
     public float Speed;
@@ -82,7 +83,7 @@ public class GenericEnemy : MonoBehaviour
     public void CalculateDamage(int damageTaken)
     {
         Hp -= damageTaken;
-
+        damageNumber.Spawn(transform.position + Vector3.up * 2, damageTaken);
         if (Hp <= 0)
             Death();
     }

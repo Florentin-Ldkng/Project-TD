@@ -132,6 +132,7 @@ MonoBehaviour:
   walkClip: {fileID: 7948324436329778957, guid: 6a999253d94c36d45880d58c67875ce5, type: 3}
   cCollider: {fileID: 2201281643594827216}
   eController: {fileID: 0}
+  damageNumber: {fileID: 3050020562419871062, guid: 7f85cf1d8f56ab146b7c5e9fd338ed97, type: 3}
   Hp: 0
   Armor: 0
   Speed: 0
