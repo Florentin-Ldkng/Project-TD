@@ -1,6 +1,7 @@
 using DamageNumbersPro;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GenericEnemy : MonoBehaviour
@@ -14,15 +15,15 @@ public class GenericEnemy : MonoBehaviour
     public CapsuleCollider cCollider;
     public EnemyController eController;
     public DamageNumber damageNumber;
+    public Renderer sMRenderer;
     public int Hp;
     public int Armor;
     public float Speed;
     public int XPGiven;
     public bool stealth;
-
+    private Color materialColor;
     public List<StatusEffects> statusEffects;
     private bool dead = false;
-
     public event System.Action<Projectile> ProjectileHit;
     public void Init(List<GameObject> Path, EnemyController eController)
     {
@@ -38,7 +39,7 @@ public class GenericEnemy : MonoBehaviour
         XPGiven = EnemyStats.XPGiven;
         stealth = EnemyStats.stealth;
 
-
+        materialColor = sMRenderer.material.GetColor("_BaseColorTint");
         ChangeSpeed();
     }
 
@@ -49,7 +50,7 @@ public class GenericEnemy : MonoBehaviour
         if (animator.GetCurrentAnimatorStateInfo(0).IsName(walkClip.name))
         {
             this.transform.Translate((Vector3.forward * Speed) * Time.deltaTime);
-        }        
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -74,6 +75,7 @@ public class GenericEnemy : MonoBehaviour
     {
         if (!dead)
         {
+            StartCoroutine(LarpColor());
             lastHit = projectile;
             ProjectileHit?.Invoke(projectile);       
         }
@@ -100,12 +102,41 @@ public class GenericEnemy : MonoBehaviour
         if (lastHit != null)
             lastHit.originTower.SendMessage("EarnXP", XPGiven);
 
+        StartCoroutine(DeathAnimation());
 
-        Destroy(this.gameObject, 1);
+        
     }
 
     private void ChangeSpeed()
     {
         animator.SetFloat("MovementSpeed", Speed);
     }
+
+    private IEnumerator DeathAnimation()
+    {
+        yield return new WaitForSeconds(.6f);
+        
+        Vector3 startPosition = this.transform.position;
+        while (startPosition.y - 1.5f < transform.position.y)
+        {
+            this.transform.Translate(Vector3.down * Time.deltaTime);
+            yield return null;
+        }
+        Destroy(this.gameObject);
+    }
+
+    private IEnumerator LarpColor()
+    {
+        sMRenderer.material.SetColor("_BaseColorTint", Color.red);
+
+        float counter = 0;
+
+        while(counter <= 1)
+        {
+            sMRenderer.material.SetColor("_BaseColorTint", Color.Lerp(Color.red, materialColor, counter));
+            yield return null;
+            counter += 3f * Time.deltaTime;
+        }
+    }
+    
 }

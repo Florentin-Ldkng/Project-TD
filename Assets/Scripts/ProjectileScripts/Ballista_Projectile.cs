@@ -4,7 +4,7 @@ public class Ballista_Projectile : MonoBehaviour
 {
     public Projectile projectile = new Projectile();
     public StatusEffects EffectsOnProjectiles;
-    
+    public ParticleSystem ParticleSystem;
     bool alreadyTriggered = false;
 
     private void OnEnable()
@@ -34,11 +34,20 @@ public class Ballista_Projectile : MonoBehaviour
 
             if (other.gameObject == projectile.target || projectile.target == null)
             {
+                PlayParticle(other);
                 other.gameObject.GetComponent<GenericEnemy>().RegisterProjectile(projectile);
                 ProjectilePool.ReturnObjToPool(this.gameObject);
                 alreadyTriggered = true;
             }     
             
         }
+    }
+
+    private void PlayParticle(Collider other)
+    {
+        var a = Instantiate(ParticleSystem, other.ClosestPointOnBounds(this.transform.position), ParticleSystem.transform.rotation);
+        a.Play();
+       
+        Destroy(a.gameObject,1f);
     }
 }

@@ -95,6 +95,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: -8215273562652345745}
   m_SourcePrefab: {fileID: 100100000, guid: f7eb2d70298750a4f9c5f7595b34e526, type: 3}
+--- !u!137 &3445938187993944317 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5766832883444734134, guid: f7eb2d70298750a4f9c5f7595b34e526, type: 3}
+  m_PrefabInstance: {fileID: 9211419737011439691}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8292499807560004890 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f7eb2d70298750a4f9c5f7595b34e526, type: 3}
@@ -155,6 +160,7 @@ MonoBehaviour:
   cCollider: {fileID: 5319557391547819811}
   eController: {fileID: 0}
   damageNumber: {fileID: 3050020562419871062, guid: 7f85cf1d8f56ab146b7c5e9fd338ed97, type: 3}
+  sMRenderer: {fileID: 3445938187993944317}
   Hp: 0
   Armor: 0
   Speed: 0

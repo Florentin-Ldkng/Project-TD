@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -33,7 +34,7 @@ public class ProjectilePool : MonoBehaviour
     {
         prefab.SetActive(false);
 
-        GameObject obj = Instantiate(prefab,pos, rot);
+        GameObject obj = Instantiate(prefab, pos, rot);
 
         prefab.SetActive(true);
 
@@ -54,7 +55,7 @@ public class ProjectilePool : MonoBehaviour
 
     private static void OnDestroyObj(GameObject gameObject)
     {
-        if(_prefabLink.ContainsKey(gameObject))
+        if (_prefabLink.ContainsKey(gameObject))
         {
             _prefabLink.Remove(gameObject);
         }
@@ -84,16 +85,16 @@ public class ProjectilePool : MonoBehaviour
         return obj;
     }
 
-    public static void ReturnObjToPool(GameObject gameObject)
-    {
+    public static void ReturnObjToPool(GameObject gameObject, float waitSec = 0)
+    {        
         if (_prefabLink.TryGetValue(gameObject, out GameObject prefab))
         {
-            if(gameObject.transform.parent != _ProjectileEmpty)
+            if (gameObject.transform.parent != _ProjectileEmpty)
             {
                 gameObject.transform.SetParent(_ProjectileEmpty.transform);
             }
 
-            if(_objPool.TryGetValue(prefab, out ObjectPool<GameObject> pool))
+            if (_objPool.TryGetValue(prefab, out ObjectPool<GameObject> pool))
             {
                 pool.Release(gameObject);
             }
