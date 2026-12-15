@@ -143,13 +143,13 @@ public class UIController : MonoBehaviour
                 currUiState = UiStates.BaseState;
                 break;
             case UiStates.TowerBuildMenu:
-                StartCoroutine(MoveUIPart(TowerPlacementEmpty, -220, -320, .2f, ()=>TowerPlacementEmpty.SetActive(false)));
+                StartCoroutine(MoveUIPart(TowerPlacementEmpty, -220, -320, .2f,true, ()=>TowerPlacementEmpty.SetActive(false)));
                 PlayerController.FocusController(false);
                 currUiState = UiStates.BaseState;
                 break;
             case UiStates.TowerUpgradeMenu:
+                StartCoroutine(MoveUIPart(TowerUpgradeEmpty, 0, 160, .2f, false,()=>TowerUpgradeEmpty.SetActive(false)));
                 currTowerDestructionPrice = 0;
-                TowerUpgradeEmpty.SetActive(false);
                 PlayerController.FocusController(false);
                 towerGeneric.OnXPGain -= RefreshTowerUpgadeUI;
                 towerGeneric = null;
@@ -173,12 +173,13 @@ public class UIController : MonoBehaviour
         switch (tileType)
         {
             case "Placeable":
-                StartCoroutine(MoveUIPart(TowerPlacementEmpty, -320, -220, .2f));
+                StartCoroutine(MoveUIPart(TowerPlacementEmpty, -320, -220, .2f,true));
                 AdjustTowerPriceColor();
                 TowerPlacementEmpty.SetActive(true);
                 currUiState = UiStates.TowerBuildMenu;
                 break;
             case "Tower":
+                StartCoroutine(MoveUIPart(TowerUpgradeEmpty, 160, 0, .2f, false));
                 towerGeneric = tile.GetComponentInParent<TowerGeneric>();
                 this.Tile = tile;
                 CalculateTowerDestructionPrice();
@@ -270,25 +271,38 @@ public class UIController : MonoBehaviour
         Flag.SetActive(true);
         yield return new WaitForSeconds(.5f);
 
-        yield return MoveUIPart(Flag,220,149,.5f);
+        yield return MoveUIPart(Flag,220,149,.5f,true);
 
         yield return new WaitForSeconds(5f);
 
-        yield return MoveUIPart(Flag, 149, 220, .5f, ()=> Flag.SetActive(false));
+        yield return MoveUIPart(Flag, 149, 220, .5f,true, ()=> Flag.SetActive(false));
     }
 
-    private IEnumerator MoveUIPart(GameObject objToMove, float startY, float endY, float duration, System.Action OnFinishedMoving = null)
+    private IEnumerator MoveUIPart(GameObject objToMove, float startVal, float endVal, float duration,bool Vertical, System.Action OnFinishedMoving = null)
     {
         var rt = (RectTransform)objToMove.transform;
 
+        float x = rt.anchoredPosition.x;
+        float y = rt.anchoredPosition.y;
+
+        float temp = 0f;
         for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
         {
-            float y = Mathf.Lerp(startY, endY, time / duration);
-            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y);
+            temp = Mathf.Lerp(startVal, endVal, time / duration);
+            if (Vertical)
+            {
+                y = temp;
+            }
+            else
+            {
+                x = temp;
+            }
+
+            rt.anchoredPosition = new Vector2(x, y);
             yield return null;
         }
 
-        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, endY);
+        rt.anchoredPosition = new Vector2(x, y);
 
         OnFinishedMoving?.Invoke();
     }
