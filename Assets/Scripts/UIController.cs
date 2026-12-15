@@ -16,8 +16,10 @@ public class UIController : MonoBehaviour
     public TextMeshProUGUI HpText;
     public TextMeshProUGUI XpText;
     public TextMeshProUGUI UpgradeGoldText;
+    public TextMeshProUGUI DestroyGoldText;
     public TextMeshProUGUI SpawningSubtext;
     public Slider HealthSlider;
+    public Slider XPSlider;
     public GameManager GameManager;
     public EnemyController EnemyController;
     public PlayerController PlayerController;
@@ -32,6 +34,7 @@ public class UIController : MonoBehaviour
     public GameObject Flag;
     private UiStates currUiState;
 
+    private int currTowerDestructionPrice = 0;
     private TowerGeneric towerGeneric;
     private GameObject Tile;
 
@@ -140,11 +143,12 @@ public class UIController : MonoBehaviour
                 currUiState = UiStates.BaseState;
                 break;
             case UiStates.TowerBuildMenu:
-                StartCoroutine(MoveUIPart(TowerPlacementEmpty, 0, -200, .2f, ()=>TowerPlacementEmpty.SetActive(false)));
+                StartCoroutine(MoveUIPart(TowerPlacementEmpty, -220, -320, .2f, ()=>TowerPlacementEmpty.SetActive(false)));
                 PlayerController.FocusController(false);
                 currUiState = UiStates.BaseState;
                 break;
             case UiStates.TowerUpgradeMenu:
+                currTowerDestructionPrice = 0;
                 TowerUpgradeEmpty.SetActive(false);
                 PlayerController.FocusController(false);
                 towerGeneric.OnXPGain -= RefreshTowerUpgadeUI;
@@ -169,7 +173,7 @@ public class UIController : MonoBehaviour
         switch (tileType)
         {
             case "Placeable":
-                StartCoroutine(MoveUIPart(TowerPlacementEmpty, -200, 0, .2f));
+                StartCoroutine(MoveUIPart(TowerPlacementEmpty, -320, -220, .2f));
                 AdjustTowerPriceColor();
                 TowerPlacementEmpty.SetActive(true);
                 currUiState = UiStates.TowerBuildMenu;
@@ -177,8 +181,9 @@ public class UIController : MonoBehaviour
             case "Tower":
                 towerGeneric = tile.GetComponentInParent<TowerGeneric>();
                 this.Tile = tile;
+                CalculateTowerDestructionPrice();
                 RefreshTowerUpgadeUI(towerGeneric.XP, towerGeneric.XPThreshhold);
-                UpgradeGoldText.text = $"{towerGeneric.UpgradeCost}G";
+                UpgradeGoldText.text = $"-{towerGeneric.UpgradeCost}";
                 towerGeneric.OnXPGain += RefreshTowerUpgadeUI;
                 TowerUpgradeEmpty.SetActive(true);
                 currUiState = UiStates.TowerUpgradeMenu;
@@ -220,16 +225,24 @@ public class UIController : MonoBehaviour
             towerGeneric.LevelUp();
             RefreshTowerUpgadeUI(towerGeneric.XP, towerGeneric.XPThreshhold);
             UpgradeGoldText.text = $"{towerGeneric.UpgradeCost}G";
+
+            CalculateTowerDestructionPrice();
         }
     }
 
-    public void DestroyTower()
+    private void CalculateTowerDestructionPrice()
     {
+        currTowerDestructionPrice = 0;
         for (int i = 0; i < towerGeneric.CurrentLevel; i++)
         {
-            GameManager.AddGold(towerGeneric.TowerBaseStats[i].UpgradeCost);
+            currTowerDestructionPrice += towerGeneric.TowerBaseStats[i].UpgradeCost;
         }
-        GameManager.AddGold(10);
+        currTowerDestructionPrice += 10;
+        DestroyGoldText.text = $"+{currTowerDestructionPrice}";
+    }
+    public void DestroyTower()
+    {
+        GameManager.AddGold(currTowerDestructionPrice);
 
         PlayerController.DeleteTower();
 
@@ -245,7 +258,9 @@ public class UIController : MonoBehaviour
         {
             XpText.color = Color.white;
         }
-        XpText.text = $"{XP} / {XPThreshold}";
+        XpText.text = $"{XP} / {XPThreshold} XP";
+        XPSlider.maxValue = XPThreshold;
+        XPSlider.value = XP;
     }
 
     private IEnumerator SpawningText()
