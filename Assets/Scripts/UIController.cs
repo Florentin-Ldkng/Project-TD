@@ -227,7 +227,7 @@ public class UIController : MonoBehaviour
     {
         if (GameManager.Gold >= towerGeneric.UpgradeCost && towerGeneric.readyToLevelUp)
         {
-            GameManager.RemoveGold(5);
+            GameManager.RemoveGold(towerGeneric.UpgradeCost);
             towerGeneric.LevelUp();
             RefreshTowerUpgadeUI(towerGeneric.XP, towerGeneric.XPThreshhold);
             UpgradeGoldText.text = $"{towerGeneric.UpgradeCost}G";
