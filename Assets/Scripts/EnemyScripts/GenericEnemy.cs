@@ -25,6 +25,8 @@ public class GenericEnemy : MonoBehaviour
     public List<StatusEffects> statusEffects;
     private bool dead = false;
     public event System.Action<Projectile> ProjectileHit;
+    public AudioSource audioSource;
+    public List<AudioClip> hitSounds;
     public void Init(List<GameObject> Path, EnemyController eController)
     {
         this.Path = Path;
@@ -75,6 +77,7 @@ public class GenericEnemy : MonoBehaviour
     {
         if (!dead)
         {
+            HitSound();
             StartCoroutine(LarpColor());
             lastHit = projectile;
             ProjectileHit?.Invoke(projectile);       
@@ -112,6 +115,10 @@ public class GenericEnemy : MonoBehaviour
         animator.SetFloat("MovementSpeed", Speed);
     }
 
+    private void HitSound()
+    {
+        audioSource.PlayOneShot(hitSounds[Random.Range(0, hitSounds.Count)]);
+    }
     private IEnumerator DeathAnimation()
     {
         yield return new WaitForSeconds(.6f);

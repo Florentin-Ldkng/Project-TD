@@ -33,10 +33,12 @@ public class UIController : MonoBehaviour
     public GameObject NormalStateEmpty;
     public GameObject Flag;
     private UiStates currUiState;
-
     private int currTowerDestructionPrice = 0;
     private TowerGeneric towerGeneric;
     private GameObject Tile;
+    public AudioSource uiSound;
+    public AudioSource musicSound;
+    public List<AudioClip> UiSounds;
 
     private int Enemies;
 
@@ -112,14 +114,17 @@ public class UIController : MonoBehaviour
 
     public void GameOver()
     {
+        musicSound.Stop();
         NormalStateEmpty.SetActive(false);
         if (GameManager.PlayerHP > 0)
         {
             YouWonText.SetActive(true);
+            uiSound.PlayOneShot(UiSounds[4]);
         }
         else
         {
             GameoverText.SetActive(true);
+            uiSound.PlayOneShot(UiSounds[5]);
         }
         TowerPlacementEmpty.SetActive(false);
         TowerUpgradeEmpty.SetActive(false);
@@ -305,6 +310,13 @@ public class UIController : MonoBehaviour
         rt.anchoredPosition = new Vector2(x, y);
 
         OnFinishedMoving?.Invoke();
+    }
+
+    public void PlayAudio(int index)
+    {
+
+        uiSound.clip = UiSounds[index];
+        uiSound.Play();
     }
 }
 

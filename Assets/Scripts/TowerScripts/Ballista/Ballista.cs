@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.Pool;
 
 public class Ballista : MonoBehaviour
@@ -16,6 +17,9 @@ public class Ballista : MonoBehaviour
     bool isShooting = false;
     private bool selectorIsRunning = false;
     private int LAttach = 1, RAttach = 1;
+
+    public AudioSource AudioSource;
+    public List<AudioClip> crossBowSounds;
 
     Vector3 targetOld = new Vector3();
     Vector3 targetNew;
@@ -124,6 +128,10 @@ public class Ballista : MonoBehaviour
         }
     }
 
+    private void ShootingSound()
+    {
+        AudioSource.PlayOneShot(crossBowSounds[Random.Range(0, crossBowSounds.Count)]);
+    }
 
     IEnumerator Shooting()
     {
@@ -132,6 +140,7 @@ public class Ballista : MonoBehaviour
 
         while (tG.towerDetection.enemyList.Count > 0)
         {
+            ShootingSound();
             foreach (var item in ballistaAttackPoints[tG.CurrentLevel].Shootpoints)
             {
                 GameObject Prefab = ProjectileBig;

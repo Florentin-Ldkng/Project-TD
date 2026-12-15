@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class EnemyController : MonoBehaviour
 {
@@ -15,7 +16,8 @@ public class EnemyController : MonoBehaviour
     public event System.Action OnEmptyList;
     private Wave activeWave;
     private int spawningDone = 0;
-
+    public AudioSource source;
+    public List<AudioClip> clipList;
     public event System.Action<GameObject> OnEnemyRemoved;
     public event System.Action<List<EnemyOrder>> OnStartSpawning;
 
@@ -61,6 +63,7 @@ public class EnemyController : MonoBehaviour
     {
         if (dType == DeathType.EndOfMap)
         {
+            source.PlayOneShot(clipList[UnityEngine.Random.Range(0, clipList.Count)]);
             gameManager.DamagePlayer(enemyStats);
         }
 
