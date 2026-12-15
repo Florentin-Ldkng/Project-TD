@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -20,6 +21,7 @@ public class UIController : MonoBehaviour
     public GameManager GameManager;
     public EnemyController EnemyController;
     public PlayerController PlayerController;
+    public List<TextMeshProUGUI> TowerPrices; //Ordered after Tower id
     public GameObject GameoverEmpty;
     public GameObject GameoverText;
     public GameObject YouWonText;
@@ -50,6 +52,7 @@ public class UIController : MonoBehaviour
 
         currUiState = UiStates.BaseState;
 
+        TowerPrices[0].text = 10.ToString();
     }
 
     private void OnDisable()
@@ -92,6 +95,7 @@ public class UIController : MonoBehaviour
 
     public void QuitButton()
     {
+        Time.timeScale = 1.0f;
         SceneManager.LoadScene(0);
     }
 
@@ -136,7 +140,7 @@ public class UIController : MonoBehaviour
                 currUiState = UiStates.BaseState;
                 break;
             case UiStates.TowerBuildMenu:
-                TowerPlacementEmpty.SetActive(false);
+                StartCoroutine(MoveUIPart(TowerPlacementEmpty, 0, -200, .2f, ()=>TowerPlacementEmpty.SetActive(false)));
                 PlayerController.FocusController(false);
                 currUiState = UiStates.BaseState;
                 break;
@@ -165,6 +169,8 @@ public class UIController : MonoBehaviour
         switch (tileType)
         {
             case "Placeable":
+                StartCoroutine(MoveUIPart(TowerPlacementEmpty, -200, 0, .2f));
+                AdjustTowerPriceColor();
                 TowerPlacementEmpty.SetActive(true);
                 currUiState = UiStates.TowerBuildMenu;
                 break;
@@ -181,7 +187,7 @@ public class UIController : MonoBehaviour
                 break;
         }
     }
-    public void PlaceTower()
+    public void PlaceTower(int TowerID)
     {
         if (GameManager.Gold >= 10)
         {
@@ -191,6 +197,21 @@ public class UIController : MonoBehaviour
         
     }
 
+    private void AdjustTowerPriceColor()
+    {
+        //TODO Change to use infrastructure of Towers as soon as Base Cost and ID is saved
+        foreach (var item in TowerPrices)
+        {
+            if (GameManager.Gold >= 10)
+            {
+                item.color = Color.white;
+            }
+            else
+            {
+                item.color = Color.red;
+            }
+        }
+    }
     public void LevelUpTower()
     {
         if (GameManager.Gold >= towerGeneric.UpgradeCost && towerGeneric.readyToLevelUp)
@@ -231,31 +252,30 @@ public class UIController : MonoBehaviour
     {
         SpawningSubtext.text = $"Spawning {Enemies} Enemies";
 
+        Flag.SetActive(true);
         yield return new WaitForSeconds(.5f);
-        var rt = (RectTransform)Flag.transform;
-        float duration = 0.5f;
+
+        yield return MoveUIPart(Flag,220,149,.5f);
+
+        yield return new WaitForSeconds(5f);
+
+        yield return MoveUIPart(Flag, 149, 220, .5f, ()=> Flag.SetActive(false));
+    }
+
+    private IEnumerator MoveUIPart(GameObject objToMove, float startY, float endY, float duration, System.Action OnFinishedMoving = null)
+    {
+        var rt = (RectTransform)objToMove.transform;
 
         for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
         {
-            float y = Mathf.Lerp(220f, 149f, time / duration);
+            float y = Mathf.Lerp(startY, endY, time / duration);
             rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y);
             yield return null;
         }
 
-        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, 149f);
+        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, endY);
 
-        yield return new WaitForSeconds(5);
-
-        duration = 0.5f;
-
-        for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
-        {
-            float y = Mathf.Lerp(149f, 220f, time / duration);
-            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y);
-            yield return null;
-        }
-
-        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, 220f);
+        OnFinishedMoving?.Invoke();
     }
 }
 
