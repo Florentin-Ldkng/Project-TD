@@ -1,0 +1,58 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class MainUI : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public GameObject playtestPopup, mainMenu, levelSelect;
+    public bool firstStart = true;
+    public MainMenu mainMenuScript;
+    public Button PlayButton;
+    private int selectedMode = 0;
+    private int selectedLevel = 0;
+
+    private GameObject currPopup;
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+           
+    }
+    
+    public void ClosePopup()
+    {
+        playtestPopup.SetActive(false);
+        currPopup = null;
+    }
+
+    public void OpenLevelSelectButton()
+    {
+        if (firstStart == true)
+        {
+            playtestPopup.SetActive(true);
+            firstStart = false;
+            currPopup = playtestPopup;
+        }
+        else
+        {
+            mainMenu.SetActive(false);
+            levelSelect.SetActive(true);
+        }
+
+    }
+
+    public void PlayButtonClick()
+    {
+        mainMenuScript.SceneLoader(selectedMode, selectedLevel);
+    }
+
+    public void SelectLevel(int LevelID)
+    {
+        selectedLevel = LevelID;
+        PlayButton.interactable = true;
+    }
+}
