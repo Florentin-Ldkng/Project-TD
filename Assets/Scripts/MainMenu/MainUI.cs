@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,13 +9,14 @@ public class MainUI : MonoBehaviour
     public bool firstStart = true;
     public MainMenu mainMenuScript;
     public Button PlayButton;
+    public TextMeshProUGUI Version;
     private int selectedMode = 0;
     private int selectedLevel = 0;
 
     private GameObject currPopup;
     void Start()
     {
-        
+        Version.text = $"V{Application.version}";
     }
 
     // Update is called once per frame

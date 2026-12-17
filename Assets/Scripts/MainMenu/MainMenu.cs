@@ -14,4 +14,11 @@ public class MainMenu : MonoBehaviour
 
         SceneManager.LoadScene(SceneID);
     }
+
+    public void ExitGame()
+    {
+        Application.Quit();
+    }
+
+    
 }
