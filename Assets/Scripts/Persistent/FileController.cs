@@ -18,7 +18,7 @@ public static class FileController
             try
             {
                 string rawText = File.ReadAllText(path);
-                T data = (T)JsonUtility.FromJson<T>(rawText);
+                T data = JsonUtility.FromJson<T>(rawText);
 
                 if (data != null)
                 {

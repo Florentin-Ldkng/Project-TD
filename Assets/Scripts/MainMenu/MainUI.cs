@@ -78,6 +78,12 @@ public class MainUI : MonoBehaviour
         }
 
     }
+    public void UpdateSettingsMenu()
+    {
+        VolumeSliders[0].value = SettingsController.Instance.settings.VolumeMaster;
+        VolumeSliders[1].value = SettingsController.Instance.settings.VolumeMusic;
+        VolumeSliders[2].value = SettingsController.Instance.settings.VolumeSFX;
+    }
 
     public void AudioSlider(int id)
     {
