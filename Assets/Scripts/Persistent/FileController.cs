@@ -18,7 +18,7 @@ public static class FileController
             try
             {
                 string rawText = File.ReadAllText(path);
-                T data = (T)JsonUtility.FromJson(rawText, typeof(T));
+                T data = (T)JsonUtility.FromJson<T>(rawText);
 
                 if (data != null)
                 {
@@ -38,9 +38,9 @@ public static class FileController
         return Type switch
         {
             _ when Type == typeof(Settings) => "config.cfg",
+            _ when Type == typeof(Save) => "save.sav",
             _ => "GTDFileNameError.error"
         };
-
     }
 }
 

@@ -922,7 +922,6 @@ GameObject:
   - component: {fileID: 386594080}
   - component: {fileID: 386594079}
   - component: {fileID: 386594083}
-  - component: {fileID: 386594084}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1034,21 +1033,16 @@ MonoBehaviour:
   mainMenu: {fileID: 2081457715}
   levelSelect: {fileID: 1402023738}
   firstStart: 1
-  mainMenuScript: {fileID: 386594084}
+  mainMenuScript: {fileID: 1330386536}
   PlayButton: {fileID: 1817204684}
   Version: {fileID: 931069717}
---- !u!114 &386594084
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 386594078}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1fba6a629b2f274fb24579969a86827, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+  LevelSliderButtons:
+  - {fileID: 1015740888}
+  - {fileID: 1944272422}
+  - {fileID: 664250482}
+  - {fileID: 72597146}
+  - {fileID: 2011737268}
+  Slider: {fileID: 825463779}
 --- !u!1 &419870241
 GameObject:
   m_ObjectHideFlags: 0
@@ -1955,6 +1949,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7950123557318281635, guid: 596a64cbee7b14307a7a16359cb95a14, type: 3}
   m_PrefabInstance: {fileID: 1167004071}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &825463779 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7950123557318281634, guid: 596a64cbee7b14307a7a16359cb95a14, type: 3}
+  m_PrefabInstance: {fileID: 1167004071}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &860147612
 GameObject:
   m_ObjectHideFlags: 0
@@ -3172,7 +3177,7 @@ PrefabInstance:
     - target: {fileID: 4724122475321826692, guid: 2596ffe400c3f433a93810d4c015f3f1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 386594084}
+      objectReference: {fileID: 1330386536}
     - target: {fileID: 4724122475321826692, guid: 2596ffe400c3f433a93810d4c015f3f1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -4124,7 +4129,7 @@ PrefabInstance:
     - target: {fileID: 4724122475321826692, guid: 2596ffe400c3f433a93810d4c015f3f1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 386594084}
+      objectReference: {fileID: 0}
     - target: {fileID: 4724122475321826692, guid: 2596ffe400c3f433a93810d4c015f3f1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -4743,6 +4748,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a8feb8249ccd1e449673ff323eeb93f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsController
+  Lod0: {fileID: 9016163208507508241, guid: cf718f6f008f8cc43aeea6676649775f, type: 3}
+  Lod1: {fileID: 2232601477126933531, guid: cf718f6f008f8cc43aeea6676649775f, type: 3}
+  Lod2: {fileID: 1767926848882389502, guid: cf718f6f008f8cc43aeea6676649775f, type: 3}
+  Grasses:
+  - {fileID: 1495037617283508376, guid: df2221c2e0a8e8649ac516832dffbd9b, type: 3}
+  - {fileID: 1495037617283508376, guid: e16425d999411ad49934b0a88235dcc8, type: 3}
 --- !u!4 &1905854836
 Transform:
   m_ObjectHideFlags: 0

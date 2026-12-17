@@ -1,24 +1,45 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class SettingsController : MonoBehaviour
 {
-    Settings settings;
+    public static SettingsController Instance { get; private set; }
+    public Settings settings;
+    public Save save;
+
+
+    public Mesh Lod0, Lod1, Lod2;
+    public List<MeshFilter> Grasses;
     private void Awake()
     {
-        settings = new Settings();
-        settings.ResolutionX = Screen.width;
-        settings.ResolutionY = Screen.height;
-                
+        if (Instance != null)
+        {
+            { Destroy(gameObject); return; }
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
 
-        //FileController.GTDWriteFile(settings);
-
-        var a = FileController.GTDReadFile<Settings>();
-        
-        Debug.Log(a.ResolutionX);
-        Debug.Log(a.ResolutionY);
-
+    private void Start()
+    {
+        //settings = FileController.GTDReadFile<Settings>();
+        LoadPersistent();
     }    
+
+    private void LoadPersistent()
+    {        
+        save = FileController.GTDReadFile<Save>();
+
+    }
+
+    public void UpdateSaveFile()
+    {
+        FileController.GTDWriteFile(save);
+    }
+
 }
 
 
