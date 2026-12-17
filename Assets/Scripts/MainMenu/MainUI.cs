@@ -1,5 +1,7 @@
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,8 +17,7 @@ public class MainUI : MonoBehaviour
     private int selectedMode = 0;
     private int selectedLevel = 0;
     private GameObject currPopup;
-
-
+    public List<Slider> VolumeSliders;
     public List<Button> LevelSliderButtons;
     public Slider Slider;
 
@@ -76,5 +77,22 @@ public class MainUI : MonoBehaviour
             LevelSliderButtons[i].interactable = true;
         }
 
+    }
+
+    public void AudioSlider(int id)
+    {
+        float value = VolumeSliders[id].value;
+
+        string[] v = id switch
+        {
+            0 => new[]{ "Master" },
+            1 => new[]{ "Music" },
+            _ => new[]{ "SFX", "UI SFX", "Ambiance" }
+        };
+
+        foreach (string s in v)
+        {
+            SettingsController.Instance.setAudio(s,value);
+        }
     }
 }
