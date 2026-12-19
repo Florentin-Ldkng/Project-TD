@@ -5,8 +5,8 @@ public class Save : IPersistentData
     /// <summary>
     /// index = towerID, value = latestunlockedlevel
     /// </summary>
-    public List<int> unlocks;   
-    
+    public List<int> unlocks;
+    public bool firstStart;
     public Save()
     {
         unlocks = new List<int>();
@@ -15,5 +15,6 @@ public class Save : IPersistentData
         {
             unlocks.Add(0);
         }
+        firstStart = true;
     }
 }

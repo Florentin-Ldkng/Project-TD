@@ -50,7 +50,7 @@ AudioMixerController:
   m_UpdateMode: 0
   m_ExposedParameters:
   - guid: 3dc53b2a0d797ab4cb6c6147a763b0e3
-    name: Ambiance
+    name: Ambience
   - guid: 678bfa935b3440944a5e101159e75cc2
     name: Master
   - guid: 08ed5f79392b466419a259f98bb2b0a6

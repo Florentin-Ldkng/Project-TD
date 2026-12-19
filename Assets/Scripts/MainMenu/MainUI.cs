@@ -9,8 +9,7 @@ using UnityEngine.UI;
 public class MainUI : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public GameObject playtestPopup, mainMenu, levelSelect;
-    public bool firstStart = true;
+    public GameObject playtestPopup, mainMenu, levelSelect, SettingsMenu;
     public MainMenu mainMenuScript;
     public Button PlayButton;
     public TextMeshProUGUI Version;
@@ -19,11 +18,18 @@ public class MainUI : MonoBehaviour
     private GameObject currPopup;
     public List<Slider> VolumeSliders;
     public List<Button> LevelSliderButtons;
+    public List<TextMeshProUGUI> GrassLodButtons;
+    public TextMeshProUGUI LastGrassLodButton;
+    public Color GrassLodColor;
+    public GameObject GrassLodLine;
     public Slider Slider;
+    public Slider GrassDensitySlider;
+    public AudioClip ButtonSound;
+    public AudioSource ButtonSource;
 
     void Start()
     {
-        Version.text = $"V{Application.version}";
+        Version.text = $"V{Application.version}"; 
     }
 
     // Update is called once per frame
@@ -34,17 +40,20 @@ public class MainUI : MonoBehaviour
     
     public void ClosePopup()
     {
+        ButtonSource.PlayOneShot(ButtonSound);
         playtestPopup.SetActive(false);
         currPopup = null;
     }
 
     public void OpenLevelSelectButton()
     {
-        if (firstStart == true)
+        ButtonSource.PlayOneShot(ButtonSound);
+        if (SettingsController.Instance.save.firstStart == true)
         {
             playtestPopup.SetActive(true);
-            firstStart = false;
+            SettingsController.Instance.save.firstStart = false;
             currPopup = playtestPopup;
+            SettingsController.Instance.UpdateSaveFile();
         }
         else
         {
@@ -55,15 +64,24 @@ public class MainUI : MonoBehaviour
 
     }
 
+    public void SettingsMenuOpen()
+    {
+        ButtonSource.PlayOneShot(ButtonSound);
+        UpdateSettingsMenu();
+        mainMenu.SetActive(false);
+        SettingsMenu.SetActive(true);
+    }
     public void PlayButtonClick()
     {
+        ButtonSource.PlayOneShot(ButtonSound);
         mainMenuScript.SceneLoader(selectedMode, selectedLevel);
     }
 
     public void SelectLevel(int LevelID)
     {
+        ButtonSource.PlayOneShot(ButtonSound);
         selectedLevel = LevelID;
-        PlayButton.interactable = true;
+        PlayButton.interactable = true;       
     }
 
     public void UpdateUnlockedLevels(int TowerIndex)
@@ -83,8 +101,55 @@ public class MainUI : MonoBehaviour
         VolumeSliders[0].value = SettingsController.Instance.settings.VolumeMaster;
         VolumeSliders[1].value = SettingsController.Instance.settings.VolumeMusic;
         VolumeSliders[2].value = SettingsController.Instance.settings.VolumeSFX;
+
+        GrassDensitySlider.value = SettingsController.Instance.settings.GrassDensity;
+
+        GrassDetailButtonLogic(SettingsController.Instance.settings.GrassLod);
     }
 
+    public void GrassDetail(int id)
+    {
+        ButtonSource.PlayOneShot(ButtonSound);
+        GrassDetailButtonLogic(id);
+        SettingsController.Instance.SetGrassDetail(id);
+    }
+    public void GrassDensitySliderValueChange()
+    {
+        SettingsController.Instance.SetGrassDensity(GrassDensitySlider.value);
+    }
+    private void GrassDetailButtonLogic(int selectedID)
+    {
+        if(GrassLodButtons[selectedID] != LastGrassLodButton && LastGrassLodButton != null)
+        {
+            LastGrassLodButton.color = GrassLodColor;
+        }
+        GrassLodButtons[selectedID].color = Color.white;
+        GrassLodLine.transform.position = new Vector3(GrassLodButtons[selectedID].transform.position.x,GrassLodLine.transform.position.y, GrassLodLine.transform.position.z) ;
+
+        LastGrassLodButton = GrassLodButtons[selectedID];
+    }
+
+    public void ReturnButton(int Index)
+    {
+        ButtonSource.PlayOneShot(ButtonSound);
+        switch (Index)
+        {
+            case 0:
+                levelSelect.SetActive(false);
+                mainMenu.SetActive(true);
+                PlayButton.interactable = false;
+                selectedLevel = 0;
+                break;
+            case 1:
+                SettingsMenu.SetActive(false);
+                mainMenu.SetActive(true);
+                SettingsController.Instance.WriteConfig();
+                break;
+            default:
+                Debug.LogFormat("Unknown Index on ReturnButton");
+                break;
+        }
+    }
     public void AudioSlider(int id)
     {
         float value = VolumeSliders[id].value;
@@ -93,7 +158,7 @@ public class MainUI : MonoBehaviour
         {
             0 => new[]{ "Master" },
             1 => new[]{ "Music" },
-            _ => new[]{ "SFX", "UI SFX", "Ambiance" }
+            _ => new[]{ "SFX", "UI SFX", "Ambience" }
         };
 
         foreach (string s in v)
