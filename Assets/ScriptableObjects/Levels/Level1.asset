@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level1
   m_EditorClassIdentifier: Assembly-CSharp::Level
   Name: Tutorial
-  LevelID: 1
+  LevelID: 0
   PlayerHP: 5
   Waves:
   - {fileID: 11400000, guid: adc4f66d300c2ef4190d89a77a9a974e, type: 2}

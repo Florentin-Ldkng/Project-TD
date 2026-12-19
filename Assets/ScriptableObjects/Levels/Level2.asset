@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37ffa0ca5303d0446841cc0358453fa3, type: 3}
+  m_Name: Level2
+  m_EditorClassIdentifier: Assembly-CSharp::Level
+  Name: BallistaEasy
+  LevelID: 1
+  PlayerHP: 4
+  Waves:
+  - {fileID: 11400000, guid: 6fa2d46eccebb3844b75cb2b75af1704, type: 2}
+  - {fileID: 11400000, guid: f1c3d6cf2228e4c488049369c6f7012a, type: 2}
+  - {fileID: 11400000, guid: d395a36e8ee5dcb44b137b1b025891aa, type: 2}
+  Gold: 25

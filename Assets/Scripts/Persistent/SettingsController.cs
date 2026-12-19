@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -60,6 +61,17 @@ public class SettingsController : MonoBehaviour
         SetGrassDetail(settings.GrassLod);
     }
 
+    public void FinishLevel(string sceneName)
+    {
+        var campaignID = Convert.ToInt32(sceneName);
+        var levelID = campaignID % 5;
+
+        if (levelID < 4 && save.unlocks[(campaignID - levelID)/5] < levelID + 1)
+        {
+            save.unlocks[(campaignID - levelID) / 5] = levelID + 1;
+            UpdateSaveFile();
+        }      
+    }
     public void SetGrassDetail(int Lod)
     {
         foreach (var g in Grasses)

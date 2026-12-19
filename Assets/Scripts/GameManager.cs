@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -95,6 +96,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator MapCompletion(int sec)
     {
         yield return new WaitForSeconds(sec);
+        SettingsController.Instance.FinishLevel(SceneManager.GetActiveScene().name);
         Time.timeScale = 0;
         OnMapCompletion?.Invoke();
     }

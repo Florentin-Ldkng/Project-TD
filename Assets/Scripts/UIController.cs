@@ -75,6 +75,10 @@ public class UIController : MonoBehaviour
         EnemyController.OnStartSpawning -= StartSpawning;
     }
 
+    public void Start()
+    {
+        HealthSlider.maxValue = GameManager.PlayerHP;
+    }
     public void StartSpawning(List<EnemyOrder> orders)
     {
         Enemies = 0;
