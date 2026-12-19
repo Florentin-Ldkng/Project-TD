@@ -64,7 +64,7 @@ public class SettingsController : MonoBehaviour
     {
         foreach (var g in Grasses)
         {
-            g.mesh = Lods[Lod];
+            g.sharedMesh = Lods[Lod];
         }
 
         settings.GrassLod = Lod;
