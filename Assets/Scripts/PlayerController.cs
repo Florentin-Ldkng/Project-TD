@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -109,11 +110,11 @@ public class PlayerController : MonoBehaviour
         }
     }
     public void MouseClick(InputAction.CallbackContext context)
-    {
+    {       
         if (InteractionBlock || focusLock)
         {
             return;
-        }
+        }        
 
         if (currGameobject != null)
         {
@@ -163,6 +164,15 @@ public class PlayerController : MonoBehaviour
     }
     public void RightMouseClick(InputAction.CallbackContext context)
     {
+        if (context.phase != InputActionPhase.Performed)
+            return;
+
+        if (focusLock)
+        {
+            FocusController(false);
+            EscPress?.Invoke();
+            return;
+        }
         //if (InteractionBlock)
         //{
         //    return;

@@ -27,6 +27,8 @@ public class MainUI : MonoBehaviour
     public AudioClip ButtonSound;
     public AudioSource ButtonSource;
 
+    public Sprite SelectedLevelSprite, DeselectedLevelSprite;
+    public Button lastLevelSelectButton;
     void Start()
     {
         Version.text = $"V{Application.version}"; 
@@ -43,6 +45,7 @@ public class MainUI : MonoBehaviour
         ButtonSource.PlayOneShot(ButtonSound);
         playtestPopup.SetActive(false);
         currPopup = null;
+        OpenLevelSelectButton();
     }
 
     public void OpenLevelSelectButton()
@@ -79,9 +82,15 @@ public class MainUI : MonoBehaviour
 
     public void SelectLevel(int LevelID)
     {
-        ButtonSource.PlayOneShot(ButtonSound);
+        ButtonSource.PlayOneShot(ButtonSound);        
         selectedLevel = LevelID;
-        PlayButton.interactable = true;       
+        if (LevelSliderButtons[LevelID] != lastLevelSelectButton)
+        {
+            LevelSliderButtons[LevelID].gameObject.GetComponent<Image>().sprite = SelectedLevelSprite;
+            lastLevelSelectButton.gameObject.GetComponent<Image>().sprite = DeselectedLevelSprite;
+            lastLevelSelectButton = LevelSliderButtons[LevelID];
+        }
+        
     }
 
     public void UpdateUnlockedLevels(int TowerIndex)
@@ -95,6 +104,10 @@ public class MainUI : MonoBehaviour
             LevelSliderButtons[i].interactable = true;
         }
 
+        LevelSliderButtons[levelID].gameObject.GetComponent<Image>().sprite = SelectedLevelSprite;
+        lastLevelSelectButton = LevelSliderButtons[levelID];
+        selectedLevel = levelID;
+        PlayButton.interactable = true;
     }
     public void UpdateSettingsMenu()
     {

@@ -4,7 +4,6 @@ public class Settings : IPersistentData
 {
     public int GrassLod;
     public float GrassDensity;
-
     public float VolumeMaster;
     public float VolumeUISFX;
     public float VolumeSFX;

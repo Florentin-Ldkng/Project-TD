@@ -187,7 +187,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 21300000, guid: 78f7436ea745448f48e4ef7cd0aa0f65, type: 3}
+    m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 21300000, guid: 3ead9d80760a040d0b70e86939528e32, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -477,6 +477,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 8692304453064980099, guid: a05a4f0b86b5e4340ad53dd1b4c020ae, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: aa2a96b67ba3f7f48b9d460ee76a3d8e, type: 3}
     - target: {fileID: 8692304453064980100, guid: a05a4f0b86b5e4340ad53dd1b4c020ae, type: 3}
       propertyPath: m_Name
       value: Button_TaperedLeft
@@ -1794,6 +1798,9 @@ MonoBehaviour:
   GrassDensitySlider: {fileID: 2077215635}
   ButtonSound: {fileID: 8300000, guid: 3d5f6b915bcfc4580b397caa7a8e72ea, type: 3}
   ButtonSource: {fileID: 386594084}
+  SelectedLevelSprite: {fileID: 21300000, guid: d6f2cb48e10724bfea4116c456799a2c, type: 3}
+  DeselectedLevelSprite: {fileID: 21300000, guid: 3ead9d80760a040d0b70e86939528e32, type: 3}
+  lastLevelSelectButton: {fileID: 0}
 --- !u!82 &386594084
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2947,7 +2954,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 21300000, guid: 78f7436ea745448f48e4ef7cd0aa0f65, type: 3}
+    m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 21300000, guid: 3ead9d80760a040d0b70e86939528e32, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -4467,7 +4474,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 21300000, guid: 78f7436ea745448f48e4ef7cd0aa0f65, type: 3}
+    m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 21300000, guid: 3ead9d80760a040d0b70e86939528e32, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -5787,6 +5794,10 @@ PrefabInstance:
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
       objectReference: {fileID: 0}
+    - target: {fileID: 7950123556735515525, guid: 596a64cbee7b14307a7a16359cb95a14, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7950123556735515547, guid: 596a64cbee7b14307a7a16359cb95a14, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
@@ -6283,6 +6294,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 8692304453064980099, guid: a05a4f0b86b5e4340ad53dd1b4c020ae, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: aa2a96b67ba3f7f48b9d460ee76a3d8e, type: 3}
     - target: {fileID: 8692304453064980099, guid: a05a4f0b86b5e4340ad53dd1b4c020ae, type: 3}
       propertyPath: m_Color.a
       value: 1
@@ -9321,7 +9336,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 21300000, guid: 78f7436ea745448f48e4ef7cd0aa0f65, type: 3}
+    m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 21300000, guid: 3ead9d80760a040d0b70e86939528e32, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -9403,7 +9418,7 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 21300000, guid: 78f7436ea745448f48e4ef7cd0aa0f65, type: 3}
+    m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 21300000, guid: 3ead9d80760a040d0b70e86939528e32, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal

@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -29,7 +30,9 @@ public class UIController : MonoBehaviour
     public GameObject YouWonText;
     public GameObject PauseEmpty;
     public GameObject TowerUpgradeEmpty;
+    private Coroutine TowerUpgradeEmptyCoroutine;
     public GameObject TowerPlacementEmpty;
+    private Coroutine TowerPlacementEmptyCoroutine;
     public GameObject NormalStateEmpty;
     public GameObject Flag;
     private UiStates currUiState;
@@ -148,12 +151,16 @@ public class UIController : MonoBehaviour
                 currUiState = UiStates.BaseState;
                 break;
             case UiStates.TowerBuildMenu:
-                StartCoroutine(MoveUIPart(TowerPlacementEmpty, -220, -320, .2f,true, ()=>TowerPlacementEmpty.SetActive(false)));
+                if (TowerPlacementEmptyCoroutine is not null)
+                { StopCoroutine(TowerPlacementEmptyCoroutine); }
+                TowerPlacementEmptyCoroutine = StartCoroutine(MoveUIPart(TowerPlacementEmpty, TowerPlacementEmpty.GetComponent<RectTransform>().anchoredPosition.y, -320, .2f,true, ()=>TowerPlacementEmpty.SetActive(false)));
                 PlayerController.FocusController(false);
                 currUiState = UiStates.BaseState;
                 break;
             case UiStates.TowerUpgradeMenu:
-                StartCoroutine(MoveUIPart(TowerUpgradeEmpty, 0, 160, .2f, false,()=>TowerUpgradeEmpty.SetActive(false)));
+                if (TowerUpgradeEmptyCoroutine is not null)
+                { StopCoroutine(TowerUpgradeEmptyCoroutine); }
+                TowerUpgradeEmptyCoroutine = StartCoroutine(MoveUIPart(TowerUpgradeEmpty, TowerUpgradeEmpty.GetComponent<RectTransform>().anchoredPosition.x, 160, .2f, false,()=>TowerUpgradeEmpty.SetActive(false)));
                 currTowerDestructionPrice = 0;
                 PlayerController.FocusController(false);
                 towerGeneric.OnXPGain -= RefreshTowerUpgadeUI;
@@ -178,13 +185,17 @@ public class UIController : MonoBehaviour
         switch (tileType)
         {
             case "Placeable":
-                StartCoroutine(MoveUIPart(TowerPlacementEmpty, -320, -220, .2f,true));
+                if (TowerPlacementEmptyCoroutine is not null)
+                { StopCoroutine(TowerPlacementEmptyCoroutine); }
+                TowerPlacementEmptyCoroutine = StartCoroutine(MoveUIPart(TowerPlacementEmpty, TowerPlacementEmpty.GetComponent<RectTransform>().anchoredPosition.y, -220, .2f,true));
                 AdjustTowerPriceColor();
                 TowerPlacementEmpty.SetActive(true);
                 currUiState = UiStates.TowerBuildMenu;
                 break;
             case "Tower":
-                StartCoroutine(MoveUIPart(TowerUpgradeEmpty, 160, 0, .2f, false));
+                if (TowerUpgradeEmptyCoroutine is not null)
+                { StopCoroutine(TowerUpgradeEmptyCoroutine); }
+                TowerUpgradeEmptyCoroutine = StartCoroutine(MoveUIPart(TowerUpgradeEmpty, TowerUpgradeEmpty.GetComponent<RectTransform>().anchoredPosition.x, 0, .2f, false));
                 towerGeneric = tile.GetComponentInParent<TowerGeneric>();
                 this.Tile = tile;
                 CalculateTowerDestructionPrice();
@@ -202,8 +213,13 @@ public class UIController : MonoBehaviour
     {
         if (GameManager.Gold >= 10)
         {
+            PlayAudio(1);
             PlayerController.PlaceTower();
             EscapeLogic();
+        }
+        else
+        {
+            PlayAudio(6);
         }
         
     }
@@ -227,6 +243,7 @@ public class UIController : MonoBehaviour
     {
         if (GameManager.Gold >= towerGeneric.UpgradeCost && towerGeneric.readyToLevelUp)
         {
+            PlayAudio(3);
             GameManager.RemoveGold(towerGeneric.UpgradeCost);
             towerGeneric.LevelUp();
             RefreshTowerUpgadeUI(towerGeneric.XP, towerGeneric.XPThreshhold);
@@ -234,6 +251,11 @@ public class UIController : MonoBehaviour
 
             CalculateTowerDestructionPrice();
         }
+        else
+        {
+            PlayAudio(6);
+        }
+
     }
 
     private void CalculateTowerDestructionPrice()
@@ -314,7 +336,6 @@ public class UIController : MonoBehaviour
 
     public void PlayAudio(int index)
     {
-
         uiSound.clip = UiSounds[index];
         uiSound.Play();
     }
