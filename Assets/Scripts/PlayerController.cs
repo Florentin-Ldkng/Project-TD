@@ -143,6 +143,26 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void SpaceBarHold(InputAction.CallbackContext context)
+    {
+        if (Time.timeScale < 1f)
+        { 
+            return; 
+        }
+
+        switch (context.phase)
+        {
+            case InputActionPhase.Performed:
+                Time.timeScale = 3f;
+                break;
+            case InputActionPhase.Canceled:
+                Time.timeScale = 1f;
+                break;
+            default:
+                break;
+        }
+
+    }
     public void PlaceTower()
     {
         var tempBuffer = Instantiate(TowerPrefabs[0], currGameobject.transform.position, Quaternion.identity);
