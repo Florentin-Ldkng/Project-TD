@@ -20,3 +20,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8d04ea983f17c0540bbbfdaaef937ce4, type: 2}
   - {fileID: 11400000, guid: a1ff8a05862e42247b881ea03a5d9848, type: 2}
   Gold: 15
+  hint1: Place the turret in the middle of the Lane
+  hint2: You can upgrade your Turrets

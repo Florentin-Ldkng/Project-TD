@@ -757,6 +757,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Placeable (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6259496015473233824, guid: a7d77c6fb3cfb6d4b935e4f1719a8e69, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8076499038447476498, guid: a7d77c6fb3cfb6d4b935e4f1719a8e69, type: 3}
       propertyPath: m_Enabled
       value: 1

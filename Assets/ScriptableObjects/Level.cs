@@ -10,4 +10,5 @@ public class Level : ScriptableObject
     public int PlayerHP;
     public List<Wave> Waves;
     public int Gold;
+    public string hint1, hint2;
 }

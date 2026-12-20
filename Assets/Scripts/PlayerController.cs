@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
@@ -21,6 +22,7 @@ public class PlayerController : MonoBehaviour
     private bool InteractionBlock = false;
     private bool focusLock = false;
 
+    private bool overUI = false;
     public event System.Action EscPress;
     public event System.Action<string, GameObject> OnTileFocused;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -43,6 +45,8 @@ public class PlayerController : MonoBehaviour
     public void MouseMove(InputAction.CallbackContext context)
     {
         Vector2 ContextValue = context.ReadValue<Vector2>();
+
+        overUI = EventSystem.current.IsPointerOverGameObject();
 
         if (Vector2.Distance(lastPosition, ContextValue) < 50f || InteractionBlock)
         {
@@ -111,10 +115,20 @@ public class PlayerController : MonoBehaviour
     }
     public void MouseClick(InputAction.CallbackContext context)
     {       
-        if (InteractionBlock || focusLock)
+        if (InteractionBlock || overUI)
         {
             return;
-        }        
+        }
+
+        if (context.phase != InputActionPhase.Performed)
+            return;
+
+        if (focusLock)
+        {
+            FocusController(false);
+            EscPress?.Invoke();
+            //return;
+        }
 
         if (currGameobject != null)
         {
@@ -164,6 +178,7 @@ public class PlayerController : MonoBehaviour
     }
     public void RightMouseClick(InputAction.CallbackContext context)
     {
+        //Rotating is not used right now but keeping it for potential use later
         if (context.phase != InputActionPhase.Performed)
             return;
 
@@ -173,10 +188,6 @@ public class PlayerController : MonoBehaviour
             EscPress?.Invoke();
             return;
         }
-        //if (InteractionBlock)
-        //{
-        //    return;
-        //}
         //if (currGameobject != null)
         //{
         //    if (context.ReadValueAsButton() && currGameobject.CompareTag("Tower"))
