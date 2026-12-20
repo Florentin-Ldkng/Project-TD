@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Ballista_LVL3
   m_EditorClassIdentifier: Assembly-CSharp::Tower
   DebugMode: 0
-  BaseRange: 20
-  BaseDamage: 10
-  BaseShootingDelay: 0.6
+  BaseRange: 23
+  BaseDamage: 12
+  BaseShootingDelay: 0.5
   Multitarget: 1
   UsesRange: 1
   MaxTargets: 3

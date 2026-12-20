@@ -23,12 +23,8 @@ public class KnightSkeleton : MonoBehaviour
         }
         else
         {
-
-            int reduced = Mathf.Max(0,Mathf.RoundToInt(projectile.damage - Math.Max(1, projectile.damage * (gEnemy.EnemyStats.Armor / 100f))));
-            Debug.Log(reduced);
+            int reduced = Mathf.Max(0,Mathf.RoundToInt(projectile.damage - Math.Max(1, projectile.damage * (gEnemy.EnemyStats.Armor / 100f))));            
             gEnemy.CalculateDamage(reduced);
-
-
         }
     }
 }

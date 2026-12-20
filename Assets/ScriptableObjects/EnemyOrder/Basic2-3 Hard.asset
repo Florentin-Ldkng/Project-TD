@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b369fe11a54405e4b84e0fe8ebf755eb, type: 3}
+  m_Name: Basic2-3 Hard
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyOrder
+  Enemies:
+  - {fileID: 2439763379091947011, guid: 24716748ca1877647987327dec149c76, type: 3}
+  - {fileID: 2878611048630689348, guid: ecbb8551adedb304b93214312793909e, type: 3}
+  - {fileID: 2439763379091947011, guid: 24716748ca1877647987327dec149c76, type: 3}
+  - {fileID: 2878611048630689348, guid: ecbb8551adedb304b93214312793909e, type: 3}
+  - {fileID: 2439763379091947011, guid: 24716748ca1877647987327dec149c76, type: 3}
