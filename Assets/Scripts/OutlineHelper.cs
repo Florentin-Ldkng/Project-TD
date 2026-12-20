@@ -3,9 +3,10 @@ using UnityEngine;
 public class OutlineHelper
 {
     public int layerMask;
-    uint lightmaskYellow, lightmaskWhite, lightmaskDefault;
-    uint noLine, yellowLine, whiteLine;
+    uint lightmaskYellow, lightmaskWhite, lightmaskDefault, lightmaskPink;
+    uint noLine, yellowLine, whiteLine, pinkLine;
 
+    public bool OutlineBlock = false;
     public OutlineHelper()
     {
         setLines();
@@ -13,6 +14,11 @@ public class OutlineHelper
 
     public void SetIndex(GameObject hit, bool Line)
     {
+        if (OutlineBlock)
+        {
+            return;
+        }
+
         Renderer tempRenderer = null;
         uint tempIndex = 0;
 
@@ -25,6 +31,10 @@ public class OutlineHelper
             case "Placeable":
                 tempRenderer = hit.GetComponent<Renderer>();
                 tempIndex = whiteLine;
+                break;
+            case "Range":
+                tempRenderer = hit.GetComponent<Renderer>();
+                tempIndex = pinkLine;
                 break;
         }
 
@@ -43,11 +53,13 @@ public class OutlineHelper
         layerMask = LayerMask.GetMask("FloorCheck");
         lightmaskWhite = RenderingLayerMask.GetMask("Light Layer 1");
         lightmaskYellow = RenderingLayerMask.GetMask("Light Layer 2");
+        lightmaskPink = RenderingLayerMask.GetMask("Light Layer 3");
         lightmaskDefault = RenderingLayerMask.GetMask("Default");
 
         noLine = lightmaskDefault;
         whiteLine = lightmaskDefault | lightmaskWhite;
         yellowLine = lightmaskDefault | lightmaskYellow;
+        pinkLine = lightmaskDefault | lightmaskPink;
     }
 
 }

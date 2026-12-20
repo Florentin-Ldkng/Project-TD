@@ -13,6 +13,7 @@ TagManager:
   - BallistaFix
   - Main
   - BallistaProjectile
+  - Range
   layers:
   - Default
   - TransparentFX

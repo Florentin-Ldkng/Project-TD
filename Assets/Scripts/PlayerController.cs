@@ -21,7 +21,6 @@ public class PlayerController : MonoBehaviour
     private Vector2 lastPosition;
     private bool InteractionBlock = false;
     private bool focusLock = false;
-
     private bool overUI = false;
     public event System.Action EscPress;
     public event System.Action<string, GameObject> OnTileFocused;
@@ -63,7 +62,7 @@ public class PlayerController : MonoBehaviour
         TileFinder(lastPosition);        
     }
 
-    private void TileFinder(Vector2 mousePosition)
+    private void TileFinder(Vector2 mousePosition, bool allowRepeat = false)
     {
         if (_camera != null)
         {
@@ -71,19 +70,19 @@ public class PlayerController : MonoBehaviour
         }       
 
         RaycastHit hit;
-
+                
         if (Physics.Raycast(ray, out hit, 100, OutlineHelper.layerMask))
         {
             if (hit.collider.gameObject.CompareTag("Placeable") || hit.collider.gameObject.CompareTag("Tower"))
             {
-                if (hit.collider.gameObject != currGameobject)
+                if (hit.collider.gameObject != currGameobject || allowRepeat)
                 {
                     currGameobject = hit.collider.gameObject;
 
                     OutlineHelper.SetIndex(currGameobject, true);
 
 
-                    if (prevGameobject != null)
+                    if (prevGameobject != null && !allowRepeat)
                     {
                         OutlineHelper.SetIndex(prevGameobject, false);
                     }
@@ -143,6 +142,46 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void AltHold(InputAction.CallbackContext context)
+    {
+        if (Time.timeScale < 1f)
+        {
+            return;
+        }
+
+        var Ranges = GameObject.FindGameObjectsWithTag("Range");
+
+        if (Ranges.Length == 0)
+        {  return; }
+
+        
+
+        switch (context.phase)
+        {
+            case InputActionPhase.Performed:
+                if (currGameobject != null)
+                    OutlineHelper.SetIndex(currGameobject, false);
+
+                foreach (var item in Ranges)
+                {
+                    OutlineHelper.SetIndex(item, true);
+                }
+                OutlineHelper.OutlineBlock = true;
+                break;
+            case InputActionPhase.Canceled:
+                OutlineHelper.OutlineBlock = false;
+                foreach (var item in Ranges)
+                {
+                    OutlineHelper.SetIndex(item, false);
+                }
+                TileFinder(Mouse.current.position.ReadValue(),true);
+                break;
+            default:
+                break;
+        }
+
+        
+    }
     public void SpaceBarHold(InputAction.CallbackContext context)
     {
         if (Time.timeScale < 1f)
