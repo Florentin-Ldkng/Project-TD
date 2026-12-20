@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 368031279395295462}
   - component: {fileID: 4623761404546530501}
   - component: {fileID: 3853202514853016812}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: MeshA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 7819922273990277960}
   - component: {fileID: 828106385834295311}
   - component: {fileID: 1201090431079417988}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: MeshB
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 3907697579165883596}
   - component: {fileID: 6502154922807604607}
   - component: {fileID: 3543060011815284954}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: TMP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -372,7 +372,7 @@ GameObject:
   - component: {fileID: 5592686222967154278}
   - component: {fileID: 3050020562419871062}
   - component: {fileID: 1163770800056631700}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: DamagePopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -834,7 +834,7 @@ MonoBehaviour:
     pushOffset: 1
     scaleWithMesh: 0
   updateDelay: 0.0125
-  enablePooling: 0
+  enablePooling: 1
   poolSize: 100
   disableOnSceneLoad: 1
   limitActiveInstances: 0

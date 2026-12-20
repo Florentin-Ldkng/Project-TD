@@ -1,3 +1,4 @@
+using DamageNumbersPro;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,6 +21,7 @@ public class EnemyController : MonoBehaviour
     public List<AudioClip> clipList;
     public event System.Action<GameObject> OnEnemyRemoved;
     public event System.Action<List<EnemyOrder>> OnStartSpawning;
+    public DamageNumber spawnNumber;
 
     public void Start()
     {
@@ -37,6 +39,8 @@ public class EnemyController : MonoBehaviour
 
         for (int i = 0; i < enemyList.Count; i++)
         {
+           
+            WaveDifficultyPopup(mapController.paths[i].Nodes[0].transform.position + (Vector3.up * 2f), enemyList[i].Enemies.Count);
             StartCoroutine(SpawnEnemies(i));
         }
     }
@@ -75,9 +79,12 @@ public class EnemyController : MonoBehaviour
         {
             OnEmptyList?.Invoke();
             activeEnemies.Clear();
-        }
+        }        
+    }
 
-        
+    private void WaveDifficultyPopup(Vector3 spawnPosition, int count )
+    {
+        spawnNumber.Spawn(spawnPosition, $"{count} enemies");
     }
 
 }
