@@ -70,7 +70,8 @@ public class SettingsController : MonoBehaviour
         {
             save.unlocks[(campaignID - levelID) / 5] = levelID + 1;
             UpdateSaveFile();
-        }      
+        }
+        
     }
     public void SetGrassDetail(int Lod)
     {

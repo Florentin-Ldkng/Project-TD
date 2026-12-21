@@ -2486,7 +2486,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &579618851
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3854,6 +3854,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 44ff47745ba2646a3b0d6d3fcb8a41e0, type: 3}
   - {fileID: 8300000, guid: f217024f012fc48c38a1744bb779d993, type: 3}
   - {fileID: 8300000, guid: 684ced6c9b14a49d8ba4109339aaf58e, type: 3}
+  nextLevelButton: {fileID: 1270408118}
+  unlockedLevelImage: {fileID: 21300000, guid: 0bca651f898f1479c957ebcc1fa23f88, type: 3}
 --- !u!82 &857614656
 AudioSource:
   m_ObjectHideFlags: 0
@@ -5542,6 +5544,26 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: ef337475efc8f47e0a137be142ee61c3, type: 3}
     - target: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
       propertyPath: m_Colors.m_HighlightedColor.b
       value: 0.78431374
       objectReference: {fileID: 0}
@@ -5555,7 +5577,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -5571,7 +5593,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: QuitButton
+      value: NextLevel
       objectReference: {fileID: 0}
     - target: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -5690,6 +5712,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
+--- !u!114 &1270408118 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4153147682221109066, guid: 3ef0682c321384bc095f0e8c2e0aeba6, type: 3}
+  m_PrefabInstance: {fileID: 1270408117}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1323246367
 PrefabInstance:
   m_ObjectHideFlags: 0

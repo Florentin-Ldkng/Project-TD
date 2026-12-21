@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using Unity.VectorGraphics;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -43,7 +44,8 @@ public class UIController : MonoBehaviour
     public AudioSource uiSound;
     public AudioSource musicSound;
     public List<AudioClip> UiSounds;
-
+    public Button nextLevelButton;
+    public Sprite unlockedLevelImage;
     private int Enemies;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -129,7 +131,7 @@ public class UIController : MonoBehaviour
         musicSound.Stop();
         NormalStateEmpty.SetActive(false);
         if (GameManager.PlayerHP > 0)
-        {
+        {            
             YouWonText.SetActive(true);
             uiSound.PlayOneShot(UiSounds[4]);
         }
@@ -138,6 +140,17 @@ public class UIController : MonoBehaviour
             GameoverText.SetActive(true);
             uiSound.PlayOneShot(UiSounds[5]);
         }
+
+        var currSceneID = Convert.ToInt32(SceneManager.GetActiveScene().name);
+        var levelID = currSceneID % 5;
+        var unlockIndex = (currSceneID - levelID) / 5;
+                
+        if (SettingsController.Instance.save.unlocks[unlockIndex] > levelID)
+        {
+            nextLevelButton.interactable = true;
+            nextLevelButton.GetComponentsInChildren<Image>()[1].sprite = unlockedLevelImage;
+        }
+
         TowerPlacementEmpty.SetActive(false);
         TowerUpgradeEmpty.SetActive(false);
         GameoverEmpty.SetActive(true);
@@ -146,6 +159,11 @@ public class UIController : MonoBehaviour
         currUiState = UiStates.DeathScreen;
     }
 
+    public void NextLevel()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene((Convert.ToInt32(SceneManager.GetActiveScene().name) + 1).ToString());
+    }
     public void EscapeLogic()
     {
         switch (currUiState)
