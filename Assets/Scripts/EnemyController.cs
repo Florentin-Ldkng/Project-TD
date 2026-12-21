@@ -38,10 +38,13 @@ public class EnemyController : MonoBehaviour
         OnStartSpawning?.Invoke(enemyList);
 
         for (int i = 0; i < enemyList.Count; i++)
-        {
-           
-            WaveDifficultyPopup(mapController.paths[i].Nodes[0].transform.position + (Vector3.up * 2f), enemyList[i].Enemies.Count);
-            StartCoroutine(SpawnEnemies(i));
+        {           
+            WaveDifficultyPopup(mapController.paths[i].Nodes[0].transform.position + (Vector3.up * 2f), enemyList[i]?.Enemies?.Count ?? 0 );
+            if (enemyList[i]?.Enemies != null)
+            {
+                StartCoroutine(SpawnEnemies(i));
+            }
+            
         }
     }
     public IEnumerator SpawnEnemies(int index)

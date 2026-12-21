@@ -3,6 +3,7 @@ using Steamworks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEditor;
@@ -46,7 +47,7 @@ public class UIController : MonoBehaviour
     private int Enemies;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
+
     void OnEnable()
     {
         GameManager.OnHPChange += HPChange;
@@ -82,11 +83,15 @@ public class UIController : MonoBehaviour
     public void StartSpawning(List<EnemyOrder> orders)
     {
         Enemies = 0;
-
         foreach (EnemyOrder order in orders)
         {
-            Enemies += order.Enemies.Count;
+            if (order != null)
+            {
+                Enemies += order.Enemies.Count;
+            }          
+
         }
+
 
         StartCoroutine(SpawningText());
     }
@@ -95,14 +100,14 @@ public class UIController : MonoBehaviour
         GoldText.text = $"{gold}";
     }
     public void HPChange(int hp)
-    {        
-        HpText.text = $"{Mathf.Max(0,hp)}";
+    {
+        HpText.text = $"{Mathf.Max(0, hp)}";
         HealthSlider.value = Mathf.Max(0, hp);
     }
 
-    public void WaveChange(int wave,int maxwave)
-    {        
-        WaveText.text = $"Wave: {wave + 1} / {maxwave + 1}"; 
+    public void WaveChange(int wave, int maxwave)
+    {
+        WaveText.text = $"Wave: {wave + 1} / {maxwave + 1}";
     }
 
     public void QuitButton()
@@ -116,7 +121,7 @@ public class UIController : MonoBehaviour
         Time.timeScale = 1.0f;
         var SceneBuffer = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene(SceneBuffer);
-        
+
     }
 
     public void GameOver()
@@ -157,14 +162,14 @@ public class UIController : MonoBehaviour
             case UiStates.TowerBuildMenu:
                 if (TowerPlacementEmptyCoroutine is not null)
                 { StopCoroutine(TowerPlacementEmptyCoroutine); }
-                TowerPlacementEmptyCoroutine = StartCoroutine(MoveUIPart(TowerPlacementEmpty, TowerPlacementEmpty.GetComponent<RectTransform>().anchoredPosition.y, -320, .2f,true, ()=>TowerPlacementEmpty.SetActive(false)));
+                TowerPlacementEmptyCoroutine = StartCoroutine(MoveUIPart(TowerPlacementEmpty, TowerPlacementEmpty.GetComponent<RectTransform>().anchoredPosition.y, -320, .2f, true, () => TowerPlacementEmpty.SetActive(false)));
                 PlayerController.FocusController(false);
                 currUiState = UiStates.BaseState;
                 break;
             case UiStates.TowerUpgradeMenu:
                 if (TowerUpgradeEmptyCoroutine is not null)
                 { StopCoroutine(TowerUpgradeEmptyCoroutine); }
-                TowerUpgradeEmptyCoroutine = StartCoroutine(MoveUIPart(TowerUpgradeEmpty, TowerUpgradeEmpty.GetComponent<RectTransform>().anchoredPosition.x, 160, .2f, false,()=>TowerUpgradeEmpty.SetActive(false)));
+                TowerUpgradeEmptyCoroutine = StartCoroutine(MoveUIPart(TowerUpgradeEmpty, TowerUpgradeEmpty.GetComponent<RectTransform>().anchoredPosition.x, 160, .2f, false, () => TowerUpgradeEmpty.SetActive(false)));
                 currTowerDestructionPrice = 0;
                 PlayerController.FocusController(false);
                 towerGeneric.OnXPGain -= RefreshTowerUpgadeUI;
@@ -191,7 +196,7 @@ public class UIController : MonoBehaviour
             case "Placeable":
                 if (TowerPlacementEmptyCoroutine is not null)
                 { StopCoroutine(TowerPlacementEmptyCoroutine); }
-                TowerPlacementEmptyCoroutine = StartCoroutine(MoveUIPart(TowerPlacementEmpty, TowerPlacementEmpty.GetComponent<RectTransform>().anchoredPosition.y, -220, .2f,true));
+                TowerPlacementEmptyCoroutine = StartCoroutine(MoveUIPart(TowerPlacementEmpty, TowerPlacementEmpty.GetComponent<RectTransform>().anchoredPosition.y, -220, .2f, true));
                 AdjustTowerPriceColor();
                 TowerPlacementEmpty.SetActive(true);
                 currUiState = UiStates.TowerBuildMenu;
@@ -225,7 +230,7 @@ public class UIController : MonoBehaviour
         {
             PlayAudio(6);
         }
-        
+
     }
 
     private void AdjustTowerPriceColor()
@@ -302,14 +307,14 @@ public class UIController : MonoBehaviour
         Flag.SetActive(true);
         yield return new WaitForSeconds(.5f);
 
-        yield return MoveUIPart(Flag,220,149,.5f,true);
+        yield return MoveUIPart(Flag, 220, 149, .5f, true);
 
         yield return new WaitForSeconds(5f);
 
-        yield return MoveUIPart(Flag, 149, 220, .5f,true, ()=> Flag.SetActive(false));
+        yield return MoveUIPart(Flag, 149, 220, .5f, true, () => Flag.SetActive(false));
     }
 
-    private IEnumerator MoveUIPart(GameObject objToMove, float startVal, float endVal, float duration,bool Vertical, System.Action OnFinishedMoving = null)
+    private IEnumerator MoveUIPart(GameObject objToMove, float startVal, float endVal, float duration, bool Vertical, System.Action OnFinishedMoving = null)
     {
         var rt = (RectTransform)objToMove.transform;
 
