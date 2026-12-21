@@ -21,7 +21,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 lastPosition;
     private bool InteractionBlock = false;
     private bool focusLock = false;
-    private bool overUI = false;
+    //private bool overUI = false;
     public event System.Action EscPress;
     public event System.Action<string, GameObject> OnTileFocused;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -45,7 +45,7 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 ContextValue = context.ReadValue<Vector2>();
 
-        overUI = EventSystem.current.IsPointerOverGameObject();
+        //overUI = EventSystem.current.IsPointerOverGameObject();
 
         if (Vector2.Distance(lastPosition, ContextValue) < 50f || InteractionBlock)
         {
@@ -114,7 +114,7 @@ public class PlayerController : MonoBehaviour
     }
     public void MouseClick(InputAction.CallbackContext context)
     {       
-        if (InteractionBlock || overUI)
+        if (InteractionBlock || EventSystem.current.IsPointerOverGameObject())
         {
             return;
         }

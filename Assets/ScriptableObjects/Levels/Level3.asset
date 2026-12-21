@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37ffa0ca5303d0446841cc0358453fa3, type: 3}
   m_Name: Level3
   m_EditorClassIdentifier: Assembly-CSharp::Level
-  Name: BallistaMedium
+  Name: BallistaEasy
   LevelID: 1
   PlayerHP: 4
   Waves:
   - {fileID: 11400000, guid: 6fa2d46eccebb3844b75cb2b75af1704, type: 2}
+  - {fileID: 11400000, guid: f1c3d6cf2228e4c488049369c6f7012a, type: 2}
   - {fileID: 11400000, guid: d395a36e8ee5dcb44b137b1b025891aa, type: 2}
-  - {fileID: 11400000, guid: 5c19d46b9de512643a4884936c0c9816, type: 2}
-  - {fileID: 11400000, guid: 97d1226313c3ded4a818597f2c16b08b, type: 2}
   Gold: 25
+  hint1: 
+  hint2: You can feed XP to turrets

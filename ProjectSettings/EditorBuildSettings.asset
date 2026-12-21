@@ -12,10 +12,10 @@ EditorBuildSettings:
     path: Assets/Scenes/Levels/Ballista (0-4)/0.unity
     guid: f4f1e21cc1123d54689141e834d84888
   - enabled: 1
-    path: Assets/Scenes/Levels/Ballista (0-4)/1.unity
+    path: Assets/Scenes/Levels/Ballista (0-4)/2.unity
     guid: 85c910b953597d54b888073145fb1736
   - enabled: 1
-    path: Assets/Scenes/Levels/Ballista (0-4)/2.unity
+    path: Assets/Scenes/Levels/Ballista (0-4)/4.unity
     guid: 8924c9c13671e4f4fa597fbb582926eb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
