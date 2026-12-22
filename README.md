@@ -15,7 +15,7 @@ It is currently a prototype with 1 finished level and 4 additional levels in whi
 A walkthrough of the game's mechanics, technical implementation
 and development process.
 
-[Watch on YouTube](YOUR_SHOWCASE_LINK)
+*coming in January*
 
 ## Credits
 
