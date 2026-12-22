@@ -25,6 +25,7 @@ and development process.
 ### Playtesting & Feedback
 - Moritz Vogt
 - Aaron ("ogta")
+- Michael ("OrangenSaftPresse")
 
 ### Third-party Assets
 Generic TD uses assets from the Unity Asset Store.
